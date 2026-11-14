@@ -12,11 +12,7 @@ tags: game, ios, android
 thumbnail: https://github.com/user-attachments/assets/f0314371-190f-43a0-981b-a94f501a2adc
 ---
 
-## 開発元 : Game Creators Shool
-
-リリース日 : 予定日 2025 年
-
-プラットフォーム : android, ios, steam
+## 開発元 : ---
 
 ジャンル: カジュアル
 
