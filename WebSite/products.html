@@ -1,58 +1,13 @@
-<html lang="ja"><head></head><body>﻿
-        <meta charset="UTF-8">
-        <meta http-equiv="refresh" content="0; url=portfolio.html">
-        <title>Redirecting to Product</title>
-        <link rel="canonical" href="https://breadmotion.github.io/WebSite/products.html">
-    <link rel="stylesheet" href="assets/dist/styles.min.css"><meta property="og:url" content="https://breadmotion.github.io/WebSite/products.html">
-    
-        <p>
-            このページは移動しました。自動的にリダイレクトされない場合は
-            <a href="portfolio.html">こちら</a>
-            をクリックしてください。
-        </p>
-    
-
-
-<script src="assets/js/layout.js"></script>
-<script src="assets/dist/scripts.min.js" defer=""></script>
-<script src="assets/js/x-feed.js"></script>
-
-<script>
-(function(){
-  if (!document.getElementById('xEmbedResetStyle')) {
-    var sstyle = document.createElement('style');
-    sstyle.id = 'xEmbedResetStyle';
-    sstyle.textContent = '.markdown-body blockquote.twitter-tweet, #xMediaFeed blockquote.twitter-tweet, .home-x-feed blockquote.twitter-tweet { margin: 0 !important; padding: 0 !important; border: none !important; background: transparent !important; color: inherit !important; font-style: normal !important; } .markdown-body blockquote.twitter-tweet > p, #xMediaFeed blockquote.twitter-tweet > p { margin: 0 !important; padding: 0 !important; color: inherit !important; font-style: normal !important; }';
-    document.head.appendChild(sstyle);
-  }
-  if (document.querySelector('script[src*="platform.twitter.com/widgets.js"]')) return;
-  var s = document.createElement('script');
-  s.src = 'https://platform.twitter.com/widgets.js';
-  s.charset = 'utf-8';
-  s.async = true;
-  document.head.appendChild(s);
-})();
-function ensureTwttrLoad(container){
-  function run(){
-    try{
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') {
-        window.twttr.widgets.load(container);
-      }
-    }catch(e){ console.error(e); }
-  }
-  if (window.twttr && window.twttr.ready) {
-    window.twttr.ready(run);
-  } else {
-    var tries = 0; var id = setInterval(function(){
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') { run(); clearInterval(id); }
-      else if(++tries>20) clearInterval(id);
-    }, 200);
-  }
-}
-window.addEventListener('load', function(){ ensureTwttrLoad(document.body); });
-</script>
-
-
-<script src="assets/js/particles.js"></script>
-
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0; url=portfolio.html">
+    <link rel="canonical" href="https://breadmotion.github.io/WebSite/portfolio.html">
+    <title>作品一覧 | PanKUN</title>
+</head>
+<body>
+    <p><a href="portfolio.html">作品一覧を見る</a></p>
+</body>
+</html>

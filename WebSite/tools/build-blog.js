@@ -11,8 +11,10 @@
  */
 
 const fs = require("fs");
+const writeOutput = require("./write-output");
+const { renderCards, resolveThumbnail, escapeHtml } = require("./markdown-media");
 const path = require("path");
-const matter = require("gray-matter");
+const matter = require("./frontmatter");
 const locales = require("./locales");
 
 // ───────────────────────────────────────────────────────────────
@@ -85,98 +87,6 @@ const POST_API_URL =
   process.env.POST_API_URL ||
   "https://script.google.com/macros/s/AKfycbyuVrlM-7-Jps0GuZxLJtGw_y5R2bouUVYapYBhk5-CFL-xUiS8bIYUlw2crFnkcrWg/exec";
 
-async function fetchOgp(url) {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    const html = await res.text();
-
-    const getMeta = (prop) => {
-      const regex = new RegExp(
-        `<meta\\s+(?:property|name)="${prop}"\\s+content="([^"]+)"`,
-        "i",
-      );
-      const m = html.match(regex);
-      return m ? m[1] : "";
-    };
-
-    const title =
-      getMeta("og:title") ||
-      html.match(/<title>([^<]+)<\/title>/i)?.[1] ||
-      "";
-    const description =
-      getMeta("og:description") || getMeta("description");
-    const image = getMeta("og:image");
-
-    let domain = "";
-    try {
-      domain = new URL(url).hostname;
-    } catch (e) {}
-
-    return { title, description, image, domain, url };
-  } catch (e) {
-    return null;
-  }
-}
-
-function createLinkCardHtml(ogp, type) {
-  const isWide = type === "WILDCARD";
-
-  if (isWide) {
-    // WILDCARD: 大きな画像、画像内左下にタイトル、下にドメイン
-    const imageHtml = ogp.image
-      ? `<span class="og-image-wide"><img src="${escapeHtmlAttr(ogp.image)}" alt="${escapeHtmlAttr(ogp.title)}" loading="lazy"><span class="og-title-overlay">${escapeHtml(ogp.title)}</span></span>`
-      : `<span class="og-image-wide no-image"><span class="og-title-overlay">${escapeHtml(ogp.title)}</span></span>`;
-
-    return `<a href="${escapeHtmlAttr(ogp.url)}" class="og-card wide" target="_blank" rel="noopener noreferrer">${imageHtml}<span class="og-site-footer">${escapeHtml(ogp.domain)} から</span></a>`;
-  } else {
-    // CARD: 左にサムネイル、右にドメイン・タイトル・説明
-    const imageHtml = ogp.image
-      ? `<span class="og-thumbnail"><img src="${escapeHtmlAttr(ogp.image)}" alt="${escapeHtmlAttr(ogp.title)}" loading="lazy"></span>`
-      : `<span class="og-thumbnail no-image"></span>`;
-
-    return `<a href="${escapeHtmlAttr(ogp.url)}" class="og-card" target="_blank" rel="noopener noreferrer">${imageHtml}<span class="og-content"><span class="og-site">${escapeHtml(ogp.domain)}</span><span class="og-title">${escapeHtml(ogp.title)}</span><span class="og-description">${escapeHtml(ogp.description)}</span></span></a>`;
-  }
-}
-
-// ---------------------------
-// helper: XML/HTML escape
-// ---------------------------
-function escapeHtml(str = "") {
-  return String(str).replace(/[&<>"]/g, (c) => {
-    return (
-      {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-      }[c] || c
-    );
-  });
-}
-
-// helper: Escape for HTML attribute (including single quotes)
-function escapeHtmlAttr(str = "") {
-  return String(str).replace(/[&<>"']/g, (c) => {
-    return (
-      {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      }[c] || c
-    );
-  });
-}
-
-function createXEmbedMarkup(url) {
-  const safeUrl = escapeHtmlAttr(url || "");
-  // Use an empty anchor so widgets.js converts it into a full embed instead of showing link text
-  return `<blockquote class="twitter-tweet x-embed-fallback" data-dnt="true" data-theme="dark" data-x-url="${safeUrl}"><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View on X"></a></blockquote>`;
-}
-
-
 function formatDate(date) {
   if (!date) return "";
   const d = new Date(date);
@@ -222,18 +132,6 @@ function truncateTitle(str = "", max = 10) {
  * - lang は 'ja' か 'en'（ラベルのデフォルト選択などに使用）
  */
 function buildPrevNextNavHtml(prev, next, locale, lang) {
-  const prevLabel =
-    locale && locale.prev_label
-      ? locale.prev_label
-      : lang === "ja"
-        ? "前の記事"
-        : "Previous";
-  const nextLabel =
-    locale && locale.next_label
-      ? locale.next_label
-      : lang === "ja"
-        ? "次の記事"
-        : "Next";
   const maxLen = 13;
 
   let html =
@@ -249,8 +147,7 @@ function buildPrevNextNavHtml(prev, next, locale, lang) {
   }
 
   // 中央: 一覧へ戻る（既存ロケール文言）
-  const blogHref =
-    lang === "ja" ? "../blog.html" : "../blog.html"; // 生成ファイルは同ディレクトリ内なので ../blog.html works for both (en files are inside blog/en/)
+  const blogHref = lang === "ja" ? "../blog.html" : "../../en/blog.html";
   html += `<a href="${blogHref}" class="btn btn--back">${locale.back_to_blog}</a>`;
 
   // 次の記事（右）
@@ -326,7 +223,7 @@ function makeGiscusHtml(locale) {
   const commentTitle = locale.comment_title || "Comments";
 
   // Escape JSON for HTML attribute to prevent XSS
-  const giscusConfig = escapeHtmlAttr(
+  const giscusConfig = escapeHtml(
     JSON.stringify({
       repo: GISCUS_REPO,
       repoId: GISCUS_REPO_ID,
@@ -401,6 +298,7 @@ function createHtml({
   commentHtml = "",
 }) {
   const pathPrefix = lang === "ja" ? ".." : "../..";
+  const pagePrefix = lang === "ja" ? ".." : "../../en";
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description || "");
   const safeDate = escapeHtml(formatDate(date));
@@ -415,7 +313,7 @@ function createHtml({
     .map((t) => escapeHtml(t));
 
   const tagsHtml = safeTagsArr.length
-    ? `<p class="post-detail__tags">${safeTagsArr.map((t) => `<a class="tag" href="${pathPrefix}/blog.html?tag=${encodeURIComponent(t)}">${t}</a>`).join(" ")}</p>`
+    ? `<p class="post-detail__tags">${safeTagsArr.map((t) => `<a class="tag" href="${pagePrefix}/blog.html?tag=${encodeURIComponent(t)}">${t}</a>`).join(" ")}</p>`
     : "";
 
   const canonicalUrl =
@@ -444,11 +342,12 @@ function createHtml({
       </div>
       <div class="post-header-actions__right">
         <div class="post-actions">
-          <button type="button" class="btn btn--icon btn-like" data-post-id="${escapeHtmlAttr(id)}" aria-pressed="false" aria-label="${escapeHtmlAttr(likeLabel)}">
+          <button type="button" class="btn btn--icon btn-like" data-post-id="${escapeHtml(id)}" aria-pressed="false" aria-label="${escapeHtml(likeLabel)}">
             <span class="icon-like" aria-hidden="true">❤</span>
             <span class="like-count">0</span>
           </button>
-          <button type="button" class="btn btn--icon btn-bookmark" data-post-id="${escapeHtmlAttr(id)}" aria-pressed="false" aria-label="${escapeHtmlAttr(bookmarkLabel)}">
+          <span class="like-status" role="status"></span>
+          <button type="button" class="btn btn--icon btn-bookmark" data-post-id="${escapeHtml(id)}" aria-pressed="false" aria-label="${escapeHtml(bookmarkLabel)}">
             <span class="icon-bookmark" aria-hidden="true">🔖</span>
           </button>
         </div>
@@ -524,13 +423,13 @@ function createHtml({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: `${BASE_URL}/`,
+        item: lang === "ja" ? `${BASE_URL}/` : `${BASE_URL}/en/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: `${BASE_URL}/blog.html`,
+        item: lang === "ja" ? `${BASE_URL}/blog.html` : `${BASE_URL}/en/blog.html`,
       },
       {
         "@type": "ListItem",
@@ -551,14 +450,13 @@ function createHtml({
     <link rel="canonical" href="${canonicalUrl}" />
     <link rel="alternate" hreflang="ja" href="${jaUrl}" />
     <link rel="alternate" hreflang="en" href="${enUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${jaUrl}" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="preload" as="image" href="${BASE_URL}/assets/img/ogp.png">
 
-    <script>(function(){if(window.__TWITTER_WIDGETS_LOADER)return;window.__TWITTER_WIDGETS_LOADER=true;function injectWidgets(){if(document.querySelector('script[src*="platform.x.com/widgets.js"]'))return;var s=document.createElement('script');s.src='https://platform.x.com/widgets.js';s.async=true;s.crossOrigin='anonymous';s.onload=function(){try{if(window.twttr&&window.twttr.widgets&&typeof window.twttr.widgets.load==='function'){window.twttr.widgets.load();}}catch(e){}};s.onerror=function(){console.warn('x: widgets.js failed to load');};document.head.appendChild(s);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',injectWidgets);}else{injectWidgets();}})();</script>
 
     ${adScript}
     <script type="application/ld+json">${JSON.stringify(jsonLd, null, 2)}</script>
@@ -572,27 +470,23 @@ function createHtml({
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="PanKUN" />
-    <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="${pathPrefix}/assets/img/favicon-192.png">
-    <link rel="stylesheet" href="${pathPrefix}/assets/css/base.css" />
-    <link rel="stylesheet" href="${pathPrefix}/assets/css/layout.css" />
-    <link rel="stylesheet" href="${pathPrefix}/assets/css/blog.css" />
-    <link rel="stylesheet" href="${pathPrefix}/assets/css/preview.css" />
-    <link rel="stylesheet" href="${pathPrefix}/assets/css/post-interactions.css" />
+    <link rel="stylesheet" href="${pathPrefix}/assets/dist/styles.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" />
   </head>
-  <body data-page="blog" data-post-id="${escapeHtmlAttr(id)}">
+  <body data-page="blog" data-post-id="${escapeHtml(id)}">
     <div class="page-shell">
-      <main class="main-container">
+      <main id="main-content" class="main-container">
         <div class="post-layout">
           <div class="post-content reveal-on-scroll">
             <article class="post-detail">
               <nav aria-label="breadcrumb" class="breadcrumb">
                 <ol class="breadcrumb__list">
-                  <li class="breadcrumb__item"><a href="${pathPrefix}/index.html">${locale.breadcrumb_home}</a></li>
-                  <li class="breadcrumb__item"><a href="${pathPrefix}/blog.html">${locale.breadcrumb_blog}</a></li>
+                  <li class="breadcrumb__item"><a href="${pagePrefix}/index.html">${locale.breadcrumb_home}</a></li>
+                  <li class="breadcrumb__item"><a href="${pagePrefix}/blog.html">${locale.breadcrumb_blog}</a></li>
                   <li class="breadcrumb__item" aria-current="page">${safeTitle}</li>
                 </ol>
               </nav>
@@ -606,11 +500,11 @@ function createHtml({
               <section class="post-detail__body markdown-body reveal-on-scroll">${bodyHtml}</section>
               ${postActionsHtml}
               <div class="post-detail__nav post-detail__nav--bottom">
-                <a href="${pathPrefix}/blog.html" class="btn btn--back">${locale.back_to_blog}</a>
+                <a href="${pagePrefix}/blog.html" class="btn btn--back">${locale.back_to_blog}</a>
               </div>
             </article>
           </div>
-          <aside class="post-sidebar">
+          <aside id="post-toc" class="post-sidebar">
             <div class="toc-sticky-container">
               <nav class="toc">
                 <h2 class="toc__title">${locale.toc_title}</h2>
@@ -630,7 +524,7 @@ function createHtml({
          ${commentHtml}
       </main>
       <div class="toc-overlay"></div>
-      <button type="button" class="toc-toggle" aria-label="${locale.toc_button_label}">
+      <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="post-toc" aria-label="${locale.toc_button_label}">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"></path></svg>
         <span>${locale.toc_button_text}</span>
       </button>
@@ -639,43 +533,20 @@ function createHtml({
     <!-- 生成時に埋め込むクライアント設定 -->
     <script>window.__POST_INTERACTIONS_CONFIG = ${JSON.stringify(clientConfig)};</script>
 
-    
-    <script>
-          (function checkTwttr() {
-            if (window.twttr && window.twttr.widgets) {
-              // widgets.js の読み込み完了後に、DOM上の blockquote を全スキャンしてカード化
-              window.twttr.widgets.load();
-            } else {
-              // まだ読み込まれていない場合は 100ms 後に再試行
-              setTimeout(checkTwttr, 100);
-            }
-          })();
-        </script>
-    <script>
-          // DOMレンダリング後に X の埋め込みウィジェットをレンダリング強制実行
-          window.addEventListener('DOMContentLoaded', function() {
-            if (window.twttr && window.twttr.widgets) {
-              window.twttr.widgets.load();
-            }
-          });
-        </script>
+
+    <script src="${pathPrefix}/assets/js/x-feed.js" defer></script>
     <script src="${pathPrefix}/assets/js/layout.js" defer></script>
-    <script src="${pathPrefix}/assets/js/ui.js" defer></script>
-    <script src="${pathPrefix}/assets/js/post-interactions.js" defer></script>
-    <script src="${pathPrefix}/assets/js/preview.js" defer></script>
+    <script src="${pathPrefix}/assets/dist/scripts.min.js" defer></script>
     <canvas id="menuAnimationCanvas"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer></script>
     <script src="${pathPrefix}/assets/js/particles.js" defer></script>
-    <script src="${pathPrefix}/assets/js/toc.js" defer></script>
-    <script src="${pathPrefix}/assets/js/recommend.js" defer></script>
-    <script src="${pathPrefix}/assets/js/mermaid-interactions.js" defer></script>
 
     <!-- Highlight.js: syntax highlighting for code blocks -->
     <!-- Highlight.js (CDN) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" integrity="sha384-g4mRvs7AO0/Ol5LxcGyz4Doe21pVhGNnC3EQw5shw+z+aXDN86HqUdwXWO+Gz2zI" crossorigin="anonymous" defer></script>
 
     <!-- Mermaid (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js" defer></script>
+${bodyHtml.includes('class="mermaid"') ? '<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous" defer></script>' : ""}
 
     <script>
       // Ensure Highlight.js runs after it has loaded and DOM is ready
@@ -689,27 +560,13 @@ function createHtml({
         }
       });
 
-      // Initialize mermaid when available; retry briefly if script not loaded yet
-      (function initMermaid() {
-        function tryInit() {
-          if (window.mermaid && typeof mermaid.initialize === 'function') {
-            try {
-              mermaid.initialize({ startOnLoad: false });
-              mermaid.init(undefined, document.querySelectorAll('.mermaid'));
-            } catch (e) {
-              console.error('Mermaid init failed:', e);
-            }
-          } else {
-            // retry a few times
-            setTimeout(tryInit, 200);
-          }
+      document.addEventListener("DOMContentLoaded", () => {
+        const diagrams = document.querySelectorAll(".mermaid-wrapper > div.mermaid");
+        if (diagrams.length && window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+          mermaid.run({ nodes: diagrams }).catch(console.error);
         }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', tryInit);
-        } else {
-          tryInit();
-        }
-      })();
+      });
     </script>
   </body>
 </html>`;
@@ -740,7 +597,6 @@ function createHtml({
     .readdirSync(CONTENT_DIR)
     .filter((file) => file.endsWith(".md"));
   const ids = new Set();
-  const usedThumbnails = new Set();
   files.forEach((f) => {
     if (f.endsWith(".en.md")) {
       ids.add(path.basename(f, ".en.md"));
@@ -776,61 +632,7 @@ function createHtml({
 
       const raw = fs.readFileSync(sourcePath, "utf8");
       const { data, content: rawContent } = matter(raw);
-      let content = rawContent;
-
-      // Process Link Cards and X embeds: [!CARD](url), [!WILDCARD](url), [!X](url)
-      const linkCardRegex = /\[!(CARD|WILDCARD|X)\]\((.*?)\)/g;
-      const matches = [...content.matchAll(linkCardRegex)];
-
-      // Deduplicate matches to avoid redundant fetches
-      const uniqueMatches = Array.from(
-        new Map(matches.map((m) => [m[0], m])).values(),
-      );
-      const replacements = new Map();
-
-      await Promise.all(
-        uniqueMatches.map(async (match) => {
-          const type = match[1];
-          const url = match[2];
-          const key = match[0];
-
-          try {
-            if (type === 'X') {
-                  const raw = String(url || "").trim();
-                  if (raw.startsWith('<')) {
-                    // Raw embed HTML provided in markdown — insert verbatim
-                    replacements.set(key, raw);
-                    return;
-                  }
-
-                  // Not raw HTML: insert simple blockquote fallback (no fetch, no init)
-                  replacements.set(key, createXEmbedMarkup(url));
-                  return;
-                }
-
-            const ogp = await fetchOgp(url);
-            if (ogp) {
-              const cardHtml = createLinkCardHtml(
-                ogp,
-                type,
-              );
-              replacements.set(key, cardHtml);
-            } else {
-              replacements.set(key, `[${url}](${url})`);
-            }
-          } catch (e) {
-            logger.warn(
-              `Failed to fetch OGP for ${url}: ${e.message}`,
-            );
-            replacements.set(key, `[${url}](${url})`);
-          }
-        }),
-      );
-
-      // Apply replacements globally
-      for (const [key, value] of replacements) {
-        content = content.split(key).join(value);
-      }
+      const content = await renderCards(rawContent);
 
       const headings = [];
       const slugger = new marked.Slugger();
@@ -890,7 +692,7 @@ function createHtml({
           src = `${relativePrefix}/${src.substring(3)}`;
         }
         // Add lazy loading and decoding to improve performance and reduce CLS
-        return `<img src="${src}" alt="${escapeHtml(text)}" title="${escapeHtml(title || "")}" loading="lazy" decoding="async" />`;
+        return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" title="${escapeHtml(title || "")}" loading="lazy" decoding="async" />`;
       };
 
       // カスタム code レンダラー:
@@ -909,7 +711,7 @@ function createHtml({
           return `<div class="mermaid-wrapper"><div class="mermaid">${escapeHtml(code)}</div></div>`;
         }
         const langClass = lang
-          ? `language-${escapeHtmlAttr(lang)}`
+          ? `language-${escapeHtml(lang)}`
           : "";
         // アイコンを取得（なければdefault）
         const iconHtml = ICON_MAP[lang] || ICON_MAP.default;
@@ -917,64 +719,14 @@ function createHtml({
           ? `<div class="code-header"><span class="lang-icon">${iconHtml}</span><span class="lang-label">${escapeHtml(label)}</span></div>`
           : "";
         const codeHtml = escaped ? code : escapeHtml(code);
-        return `<figure class="code-block" data-lang="${escapeHtmlAttr(lang)}">${headerHtml}<pre><code class="${langClass}">${codeHtml}</code></pre></figure>`;
+        return `<figure class="code-block" data-lang="${escapeHtml(lang)}">${headerHtml}<pre><code class="${langClass}">${codeHtml}</code></pre></figure>`;
       };
 
-      // Remove stray closing parenthesis that may follow embedded <script> tags in markdown placeholders
-      // e.g. [!X](<blockquote>...</blockquote> <script ...></script>) -> remove the trailing ')'
-      content = content.replace(/<\/script>\)\s*/g, '</script>');
-          // Remove any embedded widgets.js script tags that may be present in raw X/Twitter embed HTML
-    // This prevents duplicate loaders and race conditions; rely on the page-level loader instead.
-    content = content.replace(/<script\b[^>]*\bsrc=(['"])(?:https?:\/\/)?(?:platform\.)?(?:x|twitter)\.com\/widgets\.js[^'\"]*\1[^>]*>[\s\S]*?<\/script>/gi, '');
-const htmlBody = marked.parse(content, { renderer });
+      const htmlBody = marked.parse(content, { renderer });
       const tocHtml = createTocHtml(headings, locale);
 
       const { title, description, date, category } = data;
-      let { thumbnail } = data;
-
-      if (thumbnail) {
-        try {
-          if (thumbnail.startsWith("http")) {
-            const urlObj = new URL(thumbnail);
-            let ext = path
-              .extname(urlObj.pathname)
-              .substring(1);
-            if (!ext) ext = "png";
-
-            const filename = `${id}.${ext}`;
-            const thumbPath = path.join(
-              THUMBNAIL_DIR,
-              filename,
-            );
-
-            logger.info(
-              `Downloading thumbnail for ${id} (${lang}) from ${thumbnail}`,
-            );
-            const res = await fetch(thumbnail);
-            if (res.ok) {
-              const buffer = Buffer.from(
-                await res.arrayBuffer(),
-              );
-              fs.writeFileSync(thumbPath, buffer);
-              thumbnail = `assets/img/thumbnails/${filename}`;
-              usedThumbnails.add(filename);
-            } else {
-              logger.error(
-                `Failed to fetch thumbnail for ${id}: ${res.statusText}`,
-              );
-            }
-          } else if (
-            thumbnail.includes("assets/img/thumbnails/")
-          ) {
-            const filename = path.basename(thumbnail);
-            usedThumbnails.add(filename);
-          }
-        } catch (e) {
-          logger.error(
-            `Failed to process thumbnail for ${id}: ${e.message}`,
-          );
-        }
-      }
+      const thumbnail = await resolveThumbnail(data.thumbnail, id, THUMBNAIL_DIR);
 
       const tagsRaw = data.tags || [];
       const tags = (
@@ -1014,7 +766,7 @@ const htmlBody = marked.parse(content, { renderer });
           ? path.join(OUTPUT_DIR, `${id}.html`)
           : path.join(enOutputDir, `${id}.html`);
 
-      fs.writeFileSync(outputFilePath, html, "utf8");
+      writeOutput(outputFilePath, html);
       logger.info(
         `Generated (${lang}): ${path.relative(ROOT, outputFilePath)}`,
       );
@@ -1036,33 +788,21 @@ const htmlBody = marked.parse(content, { renderer });
     }
   }
 
-  if (fs.existsSync(THUMBNAIL_DIR)) {
-    const allThumbnails = fs.readdirSync(THUMBNAIL_DIR);
-    for (const file of allThumbnails) {
-      if (!usedThumbnails.has(file)) {
-        logger.info(`Removing unused thumbnail: ${file}`);
-        fs.unlinkSync(path.join(THUMBNAIL_DIR, file));
-      }
-    }
-  }
-
   postsMap.ja.sort(
     (a, b) => new Date(b.date) - new Date(a.date),
   );
-  fs.writeFileSync(
+  writeOutput(
     LIST_JSON_JA,
     JSON.stringify(postsMap.ja, null, 2),
-    "utf8",
   );
   logger.success("Updated: assets/data/blogList.json");
 
   postsMap.en.sort(
     (a, b) => new Date(b.date) - new Date(a.date),
   );
-  fs.writeFileSync(
+  writeOutput(
     LIST_JSON_EN,
     JSON.stringify(postsMap.en, null, 2),
-    "utf8",
   );
   logger.success("Updated: assets/data/blogList_en.json");
 
@@ -1108,7 +848,7 @@ const htmlBody = marked.parse(content, { renderer });
         );
 
         if (replaced !== htmlText) {
-          fs.writeFileSync(outPath, replaced, "utf8");
+          writeOutput(outPath, replaced);
           logger.info(
             `Updated nav for ${path.relative(ROOT, outPath)}`,
           );
@@ -1120,9 +860,7 @@ const htmlBody = marked.parse(content, { renderer });
       }
     }
   } catch (e) {
-    logger.error(
-      `Failed to inject prev/next nav: ${e.message}`,
-    );
+    throw new Error("Failed to build article navigation", { cause: e });
   }
 })().catch((err) => {
   logger.error(err.message);

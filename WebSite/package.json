@@ -2,40 +2,37 @@
   "name": "website",
   "version": "1.0.0",
   "description": "PanKUN Homepage",
-  "main": "index.js",
   "scripts": {
-    "build:blog": "node --env-file-if-exists=.env tools/build-blog.js",
-    "build:assets": "node --env-file-if-exists=.env tools/build-assets.js",
-    "normalize:paths": "node --env-file-if-exists=.env tools/normalize-paths.js",
-    "build:static": "node --env-file-if-exists=.env tools/translate-static.js",
-    "build:portfolio": "node --env-file-if-exists=.env tools/build-portfolio.js",
-    "build:sitemap": "node --env-file-if-exists=.env tools/build-sitemap.js",
+    "build:blog": "node --require ./tools/load-build-config.js tools/build-blog.js",
+    "build:assets": "node --require ./tools/load-build-config.js tools/build-assets.js",
+    "build:static": "node --require ./tools/load-build-config.js tools/translate-static.js",
+    "build:portfolio": "node --require ./tools/load-build-config.js tools/build-portfolio.js",
+    "build:sitemap": "node --require ./tools/load-build-config.js tools/build-sitemap.js",
     "fetch:popular": "node --env-file-if-exists=.env tools/fetch-gsc-data.js",
     "translate:blog": "node --env-file-if-exists=.env tools/auto-translate.js",
-    "build:refactor": "node --env-file-if-exists=.env tools/find-unused-css.js",
-    "build:refactor:apply": "node --env-file-if-exists=.env tools/find-unused-css.js --apply",
-    "build:all": "npm run build:static && npm run build:blog && npm run build:assets && npm run build:portfolio && npm run build:refactor && npm run build:sitemap && npm run fetch:popular",
-    "start:server": "npx live-server ."
+    "build:refactor": "node --require ./tools/load-build-config.js tools/find-unused-css.js",
+    "build:refactor:apply": "node --require ./tools/load-build-config.js tools/find-unused-css.js --apply",
+    "build:all": "npm run build:static && npm run build:blog && npm run build:portfolio && npm run build:assets && npm run build:sitemap",
+    "start:server": "node tools/serve.js",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "cheerio": "^1.1.2",
     "dotenv": "^17.2.3",
-    "googleapis": "^140.0.0",
-    "gray-matter": "^4.0.3",
-    "marked": "4.0.0"
+    "googleapis": "^191.0.0",
+    "jsdom": "^31.3.0",
+    "marked": "^4.3.0",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "glob": "^13.0.0",
-    "jsdom": "^27.2.0",
-    "remark-parse": "^11.0.0",
-    "remark-stringify": "^11.0.0",
-    "unified": "^11.0.5",
-    "unist-util-visit": "^5.0.0",
-    "esbuild": "^0.18.0",
     "csso": "^5.0.0",
+    "esbuild": "^0.28.2",
     "postcss": "^8.4.49"
+  },
+  "engines": {
+    "node": "^24.24.0 || ^26.0.0"
   }
 }

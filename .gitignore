@@ -15,6 +15,7 @@ desktop.ini
 
 # Tools / Secrets
 WebSite/tools/service_account.json
+WebSite/tools/service-account.json
 .env
 
 # Editor

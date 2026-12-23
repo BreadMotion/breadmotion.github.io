@@ -36,7 +36,9 @@ const SITE_URL = 'https://breadmotion.github.io/WebSite/';
 
 // サービスアカウントキーのパス
 // 環境変数 GSC_KEY_FILE または tools/service-account.json を参照
-const KEY_FILE_PATH = process.env.GSC_KEY_FILE || path.join(__dirname, 'service-account.json');
+const KEY_FILE_PATH = process.env.GSC_KEY_FILE || [
+    'service_account.json', 'service-account.json',
+].map(name => path.join(__dirname, name)).find(file => fs.existsSync(file));
 
 // 出力先ファイルパス
 const OUTPUT_FILE = path.join(__dirname, '../assets/data/popular.json');
@@ -46,7 +48,7 @@ const DAYS_AGO = 60;
 
 // URLから記事IDを抽出する正規表現
 // 例: https://.../blog/blog_00001.html -> blog_00001
-const BLOG_ID_REGEX = /\/blog\/(blog_\d+)\.html/;
+const BLOG_ID_REGEX = /\/blog\/(?:en\/)?(blog_\d+)\.html/;
 
 // ==========================================
 // メイン処理
@@ -56,11 +58,11 @@ async function main() {
     logger.info('Fetching Google Search Console Data...');
 
     // キーファイルの存在確認
-    if (!fs.existsSync(KEY_FILE_PATH)) {
+    if (!KEY_FILE_PATH || !fs.existsSync(KEY_FILE_PATH)) {
         logger.warn(`Service account key file not found at: ${KEY_FILE_PATH}`);
         logger.warn('Skipping GSC fetch. If you want to use popular posts, please set GSC_KEY_FILE env var or place service-account.json.');
         // キーがない場合は空配列を書き出して正常終了（ビルドを止めないため）
-        saveJson([]);
+        if (!fs.existsSync(OUTPUT_FILE)) saveJson([]);
         return;
     }
 

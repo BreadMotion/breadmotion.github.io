@@ -1,4 +1,6 @@
-<html lang="ja"><head></head><body data-page="blog">﻿
+<!doctype html>
+<html lang="ja">
+    <head>
         <!-- ========================================
              Performance: Preconnect & Preload
         ======================================== -->
@@ -101,15 +103,12 @@
         <!-- 共通CSS -->
         <link rel="stylesheet" href="assets/dist/styles.min.css">
 
-
-
-
         <!-- ========================================
              アイコン
         ======================================== -->
-        <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico">
-        <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32">
-        <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+        <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32">
+        <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192">
 
         <!-- OG関係 -->
         <meta property="og:title" content="PanKUN Blog | Unity・UE5・ツール開発の技術ブログ">
@@ -126,10 +125,11 @@
         <meta name="twitter:title" content="PanKUN Blog | Unity・UE5・ツール開発の技術ブログ">
         <meta name="twitter:description" content="PanKUN技術ブログ - ゲーム開発・ツール開発に関する技術メモとナレッジ">
         <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
-    
-    
+
+        </head>
+    <body data-page="blog">
         <div class="page-shell">
-            <main class="main-container">
+            <main id="main-content" class="main-container">
                 <section class="page-header reveal-on-scroll">
                     <h1>Blog</h1>
                     <p>
@@ -144,8 +144,8 @@
                         <!-- フィルタ UI -->
                         <div class="blog-filters">
                             <div class="blog-filter">
-                                <span class="blog-filter__label">カテゴリ</span>
-                                <select id="blogCategoryFilter" class="select blog-filter__control">
+                                <label for="blogCategoryFilter" class="blog-filter__label">カテゴリ</label>
+                                <select id="blogCategoryFilter" aria-controls="blogList" class="select blog-filter__control">
                                     <option value="">
                                         すべて
                                     </option>
@@ -153,15 +153,15 @@
                             </div>
 
                             <div class="blog-filter">
-                                <span class="blog-filter__label">検索</span>
-                                <input type="search" id="blogSearch" class="input input--search blog-filter__control" placeholder="タイトル・概要・タグで検索">
+                                <label for="blogSearch" class="blog-filter__label">検索</label>
+                                <input type="search" id="blogSearch" aria-controls="blogList" class="input input--search blog-filter__control" placeholder="タイトル・概要・タグで検索">
                             </div>
                         </div>
                     </div>
 
                     <div id="blogList" class="card-grid"></div>
 
-                    <p id="blogEmptyMessage" class="text-muted" style="display: none">
+                    <p id="blogEmptyMessage" role="status" class="text-muted" style="display: none">
                         条件に一致する記事がありません。
                     </p>
 
@@ -170,58 +170,11 @@
             </main>
         </div>
 
-
-<script src="assets/js/layout.js"></script>
+<script src="assets/js/layout.js" defer></script>
 <script src="assets/dist/scripts.min.js" defer=""></script>
-<script src="assets/js/x-feed.js"></script>
-
-<script>
-(function(){
-  if (!document.getElementById('xEmbedResetStyle')) {
-    var sstyle = document.createElement('style');
-    sstyle.id = 'xEmbedResetStyle';
-    sstyle.textContent = '.markdown-body blockquote.twitter-tweet, #xMediaFeed blockquote.twitter-tweet, .home-x-feed blockquote.twitter-tweet { margin: 0 !important; padding: 0 !important; border: none !important; background: transparent !important; color: inherit !important; font-style: normal !important; } .markdown-body blockquote.twitter-tweet > p, #xMediaFeed blockquote.twitter-tweet > p { margin: 0 !important; padding: 0 !important; color: inherit !important; font-style: normal !important; }';
-    document.head.appendChild(sstyle);
-  }
-  if (document.querySelector('script[src*="platform.twitter.com/widgets.js"]')) return;
-  var s = document.createElement('script');
-  s.src = 'https://platform.twitter.com/widgets.js';
-  s.charset = 'utf-8';
-  s.async = true;
-  document.head.appendChild(s);
-})();
-function ensureTwttrLoad(container){
-  function run(){
-    try{
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') {
-        window.twttr.widgets.load(container);
-      }
-    }catch(e){ console.error(e); }
-  }
-  if (window.twttr && window.twttr.ready) {
-    window.twttr.ready(run);
-  } else {
-    var tries = 0; var id = setInterval(function(){
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') { run(); clearInterval(id); }
-      else if(++tries>20) clearInterval(id);
-    }, 200);
-  }
-}
-window.addEventListener('load', function(){ ensureTwttrLoad(document.body); });
-</script>
-
-
-
-
-
 
         <canvas id="menuAnimationCanvas"></canvas>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer=""></script>
-<script src="assets/js/particles.js"></script>
-
-
-
-
-
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer=""></script>
+<script src="assets/js/particles.js" defer></script>
 
 </body></html>

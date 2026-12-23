@@ -115,7 +115,7 @@
     if (modalOverlay) return;
 
     modalOverlay = document.createElement("div");
-    modalOverlay.className = "modal-overlay";
+    modalOverlay.className = "modal-overlay link-preview-modal";
     // 初期は非表示にしておく（残骸防止）
     try {
       Object.assign(modalOverlay.style, {
@@ -295,7 +295,7 @@
           e.target &&
           e.target.closest &&
           e.target.closest(".modal-close");
-        if (btn) {
+        if (btn && modalOverlay.contains(btn)) {
           try {
             e.stopImmediatePropagation &&
               e.stopImmediatePropagation();
@@ -985,9 +985,9 @@
 .preview-press-indicator .ppi-ring{width:40px;height:40px;border-radius:50%;background:conic-gradient(#fff calc(var(--ppi-progress,0)*1turn), rgba(255,255,255,0.12) 0);opacity:0.95}
 .preview-hint{position:fixed;display:none;padding:6px 8px;background:rgba(0,0,0,0.8);color:#fff;border-radius:6px;font-size:12px;z-index:2147483646}
 /* Ensure modal overlay is positioned fixed and above other page elements (footer, etc.) */
-.modal-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:2147483647;background:rgba(0,0,0,0.5);pointer-events:auto}
-.modal-container .modal-close{z-index:2147483647}
-.modal-content{padding:1rem;box-sizing:border-box;max-height:92vh;overflow:auto}
+.link-preview-modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:2147483647;background:rgba(0,0,0,0.5);pointer-events:auto}
+.link-preview-modal .modal-close{z-index:2147483647}
+.link-preview-modal .modal-content{padding:1rem;box-sizing:border-box;max-height:92vh;overflow:auto}
 .preview-source-note{font-size:12px;color:var(--color-text-muted,#666);margin-bottom:8px}
 `;
     const s = document.createElement("style");

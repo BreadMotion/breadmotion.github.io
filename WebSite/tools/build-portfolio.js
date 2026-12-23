@@ -11,8 +11,10 @@
  */
 
 const fs = require("fs");
+const writeOutput = require("./write-output");
+const { renderCards, resolveThumbnail, escapeHtml } = require("./markdown-media");
 const path = require("path");
-const matter = require("gray-matter");
+const matter = require("./frontmatter");
 
 // ───────────────────────────────────────────────────────────────
 // 簡易ロガー: NODE_ENV !== 'production' の場合のみ verbose 出力
@@ -42,37 +44,6 @@ const THUMBNAIL_DIR = path.join(
   "img",
   "thumbnails",
 );
-
-function escapeHtml(str = "") {
-  return String(str).replace(/[&<>"]/g, (c) => {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-    }[c];
-  });
-}
-
-function escapeHtmlAttr(str = "") {
-  return String(str).replace(/[&<>"']/g, (c) => {
-    return {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c];
-  });
-}
-
-function createXEmbedMarkup(url) {
-  const safeUrl = escapeHtmlAttr(url || "");
-  // Use an empty anchor inside the blockquote so platform widgets.js will transform it
-  // into a rich embed. Avoid visible "View on X" anchor text to match original behavior.
-  return `<blockquote class="twitter-tweet x-embed-fallback" data-dnt="true" data-theme="dark" data-x-url="${safeUrl}"><a href="${safeUrl}" target="_blank" rel="noopener noreferrer" aria-label="View on X"></a></blockquote>`;
-}
-
 
 // 作品ページ HTML テンプレート
 function createHtml({
@@ -137,11 +108,11 @@ function createHtml({
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="preload" as="image" href="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
 
-    <script>(function(){if(window.__TWITTER_WIDGETS_LOADER)return;window.__TWITTER_WIDGETS_LOADER=true;function injectWidgets(){if(document.querySelector('script[src*="platform.x.com/widgets.js"]'))return;var s=document.createElement('script');s.src='https://platform.x.com/widgets.js';s.async=true;s.crossOrigin='anonymous';s.onload=function(){try{if(window.twttr&&window.twttr.widgets&&typeof window.twttr.widgets.load==='function'){window.twttr.widgets.load();}}catch(e){}};s.onerror=function(){console.warn('x: widgets.js failed to load');};document.head.appendChild(s);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',injectWidgets);}else{injectWidgets();}})();</script>
 
     <meta property="og:title" content="${safeTitle} | PanKUN Portfolio" />
     <meta property="og:description" content="${safeDesc}" />
     <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://breadmotion.github.io/WebSite/portfolio/${id}.html" />
     <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -163,7 +134,7 @@ function createHtml({
           `https://breadmotion.github.io/WebSite/assets/img/ogp.png`,
         ],
         url: `https://breadmotion.github.io/WebSite/portfolio/${id}.html`,
-        datePublished: date || "",
+        datePublished: date || undefined,
         author: {
           "@type": "Person",
           name: "PanKUN",
@@ -178,18 +149,15 @@ function createHtml({
       2,
     )}</script>
 
-    <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192" />
 
-    <link rel="stylesheet" href="../assets/css/base.css" />
-    <link rel="stylesheet" href="../assets/css/layout.css" />
-    <link rel="stylesheet" href="../assets/css/portfolio.css" />
-    <link rel="stylesheet" href="../assets/css/preview.css" />
+    <link rel="stylesheet" href="../assets/dist/styles.min.css" />
   </head>
   <body data-page="portfolio">
     <div class="page-shell">
-      <main class="main-container">
+      <main id="main-content" class="main-container">
         <article class="work-detail reveal-on-scroll">
           <header class="work-detail__header">
             <p class="work-detail__meta">${metaText}</p>
@@ -214,32 +182,13 @@ ${bodyHtml}
       </main>
     </div>
 
-    
-    <script>
-          (function checkTwttr() {
-            if (window.twttr && window.twttr.widgets) {
-              // widgets.js の読み込み完了後に、DOM上の blockquote を全スキャンしてカード化
-              window.twttr.widgets.load();
-            } else {
-              // まだ読み込まれていない場合は 100ms 後に再試行
-              setTimeout(checkTwttr, 100);
-            }
-          })();
-        </script>
-    <script>
-          // DOMレンダリング後に X の埋め込みウィジェットをレンダリング強制実行
-          window.addEventListener('DOMContentLoaded', function() {
-            if (window.twttr && window.twttr.widgets) {
-              window.twttr.widgets.load();
-            }
-          });
-        </script>
+
+    <script src="../assets/js/x-feed.js" defer></script>
     <script src="../assets/js/layout.js" defer></script>
-    <script src="../assets/js/ui.js" defer></script>
-    <script src="../assets/js/preview.js" defer></script>
+    <script src="../assets/dist/scripts.min.js" defer></script>
 
     <canvas id="menuAnimationCanvas"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer></script>
     <script src="../assets/js/particles.js" defer></script>
   </body>
 </html>`;
@@ -264,7 +213,6 @@ ${bodyHtml}
         .readdirSync(CONTENT_DIR)
         .filter((f) => f.endsWith(".md"))
     : [];
-  const usedThumbnails = new Set();
 
   for (const file of files) {
     const id = path.basename(file, ".md"); // work_0001 など
@@ -273,170 +221,15 @@ ${bodyHtml}
 
     const { data, content: rawContent } = matter(raw);
 
-    // Support [!CARD], [!WILDCARD], [!X] embeds (CARD / WILDCARD use OGP, X uses publish.x if available)
-    // Helper: fetch basic OGP/title/description/image and domain
-    async function fetchOgp(url) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const html = await res.text();
-
-        const getMeta = (prop) => {
-          const regex = new RegExp(`<meta\\s+(?:property|name)="${prop}"\\s+content=\"([^\"]+)\"`, "i");
-          const m = html.match(regex);
-          return m ? m[1] : "";
-        };
-
-        const title = getMeta("og:title") || html.match(/<title>([^<]+)<\/title>/i)?.[1] || "";
-        const description = getMeta("og:description") || getMeta("description");
-        const image = getMeta("og:image");
-        let domain = "";
-        try { domain = new URL(url).hostname; } catch (e) {}
-        return { title, description, image, domain, url };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function createLinkCardHtml(ogp, type) {
-      const isWide = type === "WILDCARD";
-
-      if (isWide) {
-        const imageHtml = ogp.image
-          ? `<span class="og-image-wide"><img src="${escapeHtmlAttr(ogp.image)}" alt="${escapeHtmlAttr(ogp.title)}" loading="lazy"><span class="og-title-overlay">${escapeHtml(ogp.title)}</span></span>`
-          : `<span class="og-image-wide no-image"><span class="og-title-overlay">${escapeHtml(ogp.title)}</span></span>`;
-
-        return `<a href="${escapeHtmlAttr(ogp.url)}" class="og-card wide" target="_blank" rel="noopener noreferrer">${imageHtml}<span class="og-site-footer">${escapeHtml(ogp.domain)} から</span></a>`;
-      } else {
-        const imageHtml = ogp.image
-          ? `<span class="og-thumbnail"><img src="${escapeHtmlAttr(ogp.image)}" alt="${escapeHtmlAttr(ogp.title)}" loading="lazy"></span>`
-          : `<span class="og-thumbnail no-image"></span>`;
-
-        return `<a href="${escapeHtmlAttr(ogp.url)}" class="og-card" target="_blank" rel="noopener noreferrer">${imageHtml}<span class="og-content"><span class="og-site">${escapeHtml(ogp.domain)}</span><span class="og-title">${escapeHtml(ogp.title)}</span><span class="og-description">${escapeHtml(ogp.description)}</span></span></a>`;
-      }
-    }
-
-    let content = rawContent;
-    const linkCardRegex = /\[!(CARD|WILDCARD|X)\]\((.*?)\)/g;
-    const matches = [...content.matchAll(linkCardRegex)];
-    if (matches.length) {
-      const uniqueMatches = Array.from(new Map(matches.map((m) => [m[0], m])).values());
-      const replacements = new Map();
-
-      await Promise.all(uniqueMatches.map(async (match) => {
-        const type = match[1];
-        const url = match[2];
-        const key = match[0];
-
-        try {
-          if (type === 'X') {
-            const raw = String(url || '').trim();
-            if (raw.startsWith('<')) {
-              // Raw embed HTML provided in markdown — insert verbatim
-              replacements.set(key, raw);
-              return;
-            }
-
-            // Not raw HTML: insert a simple blockquote fallback (no client-side init, no fetch)
-            replacements.set(key, createXEmbedMarkup(url));
-            return;
-          }
-
-          const ogp = await fetchOgp(url);
-          if (ogp) {
-            replacements.set(key, createLinkCardHtml(ogp, type));
-          } else {
-            replacements.set(key, `[${url}](${url})`);
-          }
-        } catch (e) {
-          logger.warn(`Failed to fetch OGP for ${url}: ${e.message}`);
-          replacements.set(key, `[${url}](${url})`);
-        }
-      }));
-
-      for (const [k, v] of replacements) {
-        content = content.split(k).join(v);
-      }
-    }
-
-    // Remove stray closing parenthesis that may be left after raw embed markup in markdown
-    // e.g. [!X](<blockquote ...></blockquote> <script ...></script>) -> remove the trailing ')'
-    content = content.replace(/<\/script>\)\s*/g, '</script>');
-        // Remove any embedded widgets.js script tags that may be present in raw X/Twitter embed HTML
-    // This prevents duplicate loaders and race conditions; rely on the page-level loader instead.
-    content = content.replace(/<script\b[^>]*\bsrc=(['"])(?:https?:\/\/)?(?:platform\.)?(?:x|twitter)\.com\/widgets\.js[^'\"]*\1[^>]*>[\s\S]*?<\/script>/gi, '');
-const htmlBody = marked.parse(content);
+    const htmlBody = marked.parse(await renderCards(rawContent));
 
     const title = data.title || id;
     const description = data.description || "";
-    const date = data.date || "";
+    const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date || "";
     const category = data.category || "";
     const role = data.role || "";
     const tech = data.tech || "";
-    let thumbnail = typeof data.thumbnail === 'string' ? data.thumbnail.trim() : "";
-
-    if (thumbnail) {
-      try {
-        if (thumbnail.startsWith("data:image")) {
-          const matches = thumbnail.match(
-            /^data:image\/([a-zA-Z0-9]+);base64,(.+)$/,
-          );
-          if (matches) {
-            const ext =
-              matches[1] === "jpeg" ? "jpg" : matches[1];
-            const filename = `${id}.${ext}`;
-            const thumbPath = path.join(
-              THUMBNAIL_DIR,
-              filename,
-            );
-            fs.writeFileSync(
-              thumbPath,
-              Buffer.from(matches[2], "base64"),
-            );
-            thumbnail = `assets/img/thumbnails/${filename}`;
-            usedThumbnails.add(filename);
-          }
-        } else if (thumbnail.startsWith("http")) {
-          const urlObj = new URL(thumbnail);
-          let ext = path
-            .extname(urlObj.pathname)
-            .substring(1);
-          if (!ext) ext = "png";
-
-          const filename = `${id}.${ext}`;
-          const thumbPath = path.join(
-            THUMBNAIL_DIR,
-            filename,
-          );
-
-          logger.info(
-            `Downloading thumbnail for ${id} from ${thumbnail}`,
-          );
-          const res = await fetch(thumbnail);
-          if (res.ok) {
-            const buffer = Buffer.from(
-              await res.arrayBuffer(),
-            );
-            fs.writeFileSync(thumbPath, buffer);
-            thumbnail = `assets/img/thumbnails/${filename}`;
-            usedThumbnails.add(filename);
-          } else {
-            logger.error(
-              `Failed to fetch thumbnail for ${id}: ${res.statusText}`,
-            );
-          }
-        } else if (
-          thumbnail.includes("assets/img/thumbnails/")
-        ) {
-          const filename = path.basename(thumbnail);
-          usedThumbnails.add(filename);
-        }
-      } catch (e) {
-        logger.error(
-          `Failed to process thumbnail for ${id}: ${e.message}`,
-        );
-      }
-    }
+    const thumbnail = await resolveThumbnail(data.thumbnail || "", id, THUMBNAIL_DIR);
 
     const tagsRaw = data.tags || [];
     const tags = Array.isArray(tagsRaw)
@@ -464,10 +257,9 @@ const htmlBody = marked.parse(content);
       bodyHtml: htmlBody,
     });
 
-    fs.writeFileSync(
+    writeOutput(
       path.join(OUTPUT_DIR, `${id}.html`),
       html,
-      "utf8",
     );
     logger.info(`Generated: portfolio/${id}.html`);
 
@@ -488,29 +280,15 @@ const htmlBody = marked.parse(content);
   }
 
   // 日付で新しい順（YYYY-MM-DD 前提）
-  works.sort((a, b) => (a.date < b.date ? 1 : -1));
+  works.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
   // JSON に書き出し
-  fs.writeFileSync(
+  writeOutput(
     LIST_JSON,
     JSON.stringify(works, null, 2),
-    "utf8",
   );
   logger.success("Updated: assets/data/portfolioList.json");
 
-  // Clean up unused portfolio thumbnails
-  if (fs.existsSync(THUMBNAIL_DIR)) {
-    const allThumbnails = fs.readdirSync(THUMBNAIL_DIR);
-    for (const file of allThumbnails) {
-      if (
-        file.startsWith("portfolio_") &&
-        !usedThumbnails.has(file)
-      ) {
-        logger.info(`Removing unused thumbnail: ${file}`);
-        fs.unlinkSync(path.join(THUMBNAIL_DIR, file));
-      }
-    }
-  }
 })().catch((err) => {
   logger.error(err.message);
   process.exit(1);

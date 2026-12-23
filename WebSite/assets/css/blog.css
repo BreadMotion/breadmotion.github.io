@@ -700,7 +700,7 @@
 .mermaid-wrapper:active {
     cursor: grabbing;
 }
-.mermaid-wrapper .mermaid {
+.mermaid-wrapper > .mermaid {
     display: block;
     /* transform を使う場合に備え、変換の起点と最適化を指定 */
     transform-origin: 0 0;
@@ -1250,9 +1250,9 @@
 .toc-toggle {
     display: none;
     position: fixed;
-    bottom: 2rem;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
     right: 1.5rem;
-    z-index: 100;
+    z-index: 103;
     width: 56px;
     height: 56px;
     padding: 0;
@@ -1307,6 +1307,7 @@
         height: 100dvh;
         background: var(--color-surface);
         z-index: 102;
+        visibility: hidden;
         transform: translateX(100%);
         transition: transform 0.3s
             cubic-bezier(0.16, 1, 0.3, 1);
@@ -1316,6 +1317,7 @@
     }
 
     .post-sidebar.is-open {
+        visibility: visible;
         transform: translateX(0);
     }
 

@@ -1,167 +1,42 @@
-/**
- * @file top.css
- * @description トップページのスタイル定義
- * @summary
- *   - ヒーローセクション（背景スライドショー含む）
- *   - サイドパネル
- *   - プロフィールセクション
- *   - コンテンツカード
- *   - おすすめブログセクション
- *   - 最近の更新（サイドバー）
- * @recent_changes
- *   - ファイル先頭に説明コメントを追加
- */
-
-/* ==========================================================================
-   1. ヒーローセクション
-   ========================================================================== */
-.hero {
+/* Featured game and portfolio sections on the homepage. */
+.featured-work {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    align-items: stretch;
-    margin-bottom: 2.5rem;
-}
-
-.hero-main {
-    position: relative;
-    overflow: hidden;
-    border-radius: 15px;
-    padding: 3rem 2.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border: 1px solid #403f3f;
-    background: #161616;
-    isolation: isolate;
-    box-shadow: none;
-}
-
-.hero-main::before,
-.hero-main::after {
-    display: none;
-}
-
-.hero-main > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* 背景スライドショー */
-.hero-slideshow {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    overflow: hidden;
-    border-radius: inherit;
-    pointer-events: none;
-}
-
-.hero-bg-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgba(16, 18, 23, 0.8);
-    border-radius: inherit;
-    pointer-events: none;
-    backdrop-filter: blur(2px);
-}
-
-.hero-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transform: scale(1);
-    transition:
-        opacity 2s ease-in-out,
-        transform 10s linear;
-    will-change: opacity, transform;
-}
-
-.hero-slide.active {
-    opacity: 1;
-    transform: scale(1.1);
-}
-
-.hero-main h1 {
-    margin: 0 0 0.5rem;
-    font-size: 3rem;
-    line-height: 1.01;
-    color: #fffdf9;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-}
-
-.hero-main .hero-subtitle {
-    margin: 0 0 1rem;
-    color: #6f879c;
-    font-size: 1.125rem;
-    font-weight: 400;
-}
-
-.hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0;
-}
-
-.hero-badge {
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    border: 1px solid #403f3f;
-    background: transparent;
-    font-size: 0.85rem;
-    color: #6f879c;
-}
-
-.hero-social {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-.hero-social-link {
-    display: inline-flex;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0;
-    background: transparent;
-    border: 1px solid #403f3f;
-    color: #fffdf9;
-    transition: all 0.5s cubic-bezier(0.52, 0.01, 0, 1);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    padding: clamp(1.25rem, 4vw, 4rem) 0;
+    border-bottom: 1px solid var(--color-border, #403f3f);
 }
 
-.hero-social-link:hover {
-    color: #6f879c;
-    border-color: #6f879c;
-    background: transparent;
-    transform: none;
-    box-shadow: none;
-}
-
-/*UNUSED SELECTORS: .hero-actions
- */
-
-/* ==========================================================================
-   3. サイドパネル
-   ========================================================================== */
-.hero-side {
-    background: #161616;
-    border-radius: 15px;
-    padding: 1.75rem;
-    border: 1px solid #403f3f;
-    box-shadow: none;
-}
-
-.hero-side h2 {
+.featured-copy h1 {
     margin: 0 0 1rem;
-    font-size: 1.5rem;
-    color: var(--color-heading);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.08;
+}
+
+.featured-author, .featured-role {
+    color: #c0b5aa;
+    font-size: 0.95rem;
+}
+
+.featured-author { margin: 0 0 1rem; }
+.featured-summary { max-width: 34em; line-height: 1.7; }
+.featured-image { display: block; width: 100%; height: auto; border-radius: 8px; }
+.featured-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.7rem 1.25rem;
+    background: #f4e5ce;
+    color: #241b14;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.featured-link:hover, .featured-link:focus-visible { background: white; color: #17110b; }
+.home-works-link, .home-blog-link { display: inline-block; margin-top: 1rem; }
+
+@media (max-width: 720px) {
+    .featured-work { grid-template-columns: 1fr; }
+    .featured-image { grid-row: 1; }
 }
 
 /* ==========================================================================
@@ -368,27 +243,6 @@
    5. レスポンシブデザイン
    ========================================================================== */
 @media (max-width: 768px) {
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        margin-bottom: 2rem;
-    }
-    .hero-main {
-        padding: 1.5rem;
-    }
-    .hero-main h1 {
-        font-size: 2rem;
-    }
-    .hero-main .hero-subtitle {
-        font-size: 1rem;
-    }
-
-    .hero-side {
-        padding: 1.5rem;
-    }
-    .hero-side h2 {
-        font-size: 1.3rem;
-    }
     .home-latest {
         grid-template-columns: 1fr;
         gap: 1rem;

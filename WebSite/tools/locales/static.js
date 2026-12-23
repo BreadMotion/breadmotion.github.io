@@ -53,28 +53,32 @@ module.exports = {
         value: "Engineer PanKUN Portfolio",
       },
 
-      // Hero
-      ".hero-subtitle": "Client / Tool / Server Engineer",
-
-      // Side
-      ".hero-side h2": "Recent Updates",
-      ".home-latest-title:contains('ブログ')": "Blog",
-      ".home-latest-title:contains('プロダクト')":
-        "Product",
+      ".featured-author": "PanKUN / Game development",
+      "#featured-title": "Reimei no Yu",
+      ".featured-summary": "Inspect the guest rooms of a hot spring inn and spot the paranormal events in this horror game.",
+      ".featured-role": "Full Stack Engineer · Unity / C# · Steam",
+      ".featured-link": "Explore the game (Japanese)",
+      ".home-works h2": "More projects",
+      ".home-works-link": "All projects",
+      ".home-blog h2": "Latest articles",
+      ".home-blog-link": "All articles",
+      ".home-contact h2": "Contact",
+      ".home-contact a": "Get in touch about game or tool development",
+      "#xMediaFeed a": "View post on X",
 
       // Profile (#about)
       "#about .section__title": "Profile",
 
       // Card: Experience
       ".card__title:contains('経験')": "Experience",
-      ".profile-label:contains('学生開発')": "Student Dev",
+      ".profile-label:contains('学生')": "Student Dev",
       ".profile-value:contains('4 年')": "Approx. 4 years",
       ".profile-label:contains('業務')":
         "Professional / Personal",
-      ".profile-value:contains('約 3 年')":
-        "Approx. 2.5 years",
-      ".profile-note:contains('学生時代から')":
-        "Aiming for a position with high commitment and wide coverage, involving not only game development but also tools and infrastructure since student days.",
+      ".profile-value:contains('3.5 年')":
+        "3.5 years",
+      ".profile-note:contains('ゲーム開発やツール')":
+        "I develop games, tools and websites, and set up the infrastructure that supports them.",
 
       // Card: Tech Stack
       ".card__title:contains('Tech Stack')": "Tech Stack",
@@ -93,53 +97,10 @@ module.exports = {
         "Infrastructure",
       ".profile-value:contains('自宅常駐サーバー')":
         "Home Server (Discord Bot, API Minecraft, Tunneling)",
-      ".profile-note:contains('とりあえず必要なもの')":
+      ".profile-note:contains('必要なものは自前で')":
         "Adopting a 'build it yourself if needed' style, I often work on environment setups around client development.",
 
-      // Contents
-      ".section--top-grid .section__title": "Contents",
-
-      ".card--link:has(h3:contains('Blog')) p":
-        "Technical notes and dev logs",
-      ".card--link:has(h3:contains('Blog')) .card__more":
-        "Go to Blog List →",
-
-      ".card--link:has(h3:contains('Product')) p":
-        "Introduction of created games and tools.",
-      ".card--link:has(h3:contains('Product')) .card__more":
-        "Go to Product List →",
-
-      ".card--link:has(h3:contains('Contact')) p":
-        "Business inquiries, etc.",
-      ".card--link:has(h3:contains('Contact')) .card__more":
-        "Contact →",
-
-      // Recommend
-      ".section--recommend .section__title":
-        "Recommended Articles",
-
-      // Features
-      ".section--feature .section__title": "Future Plans",
-
-      "article h3:contains('Contactページの開発')":
-        "Contact Page Dev",
-      "article p:contains('お問い合わせフォーム')":
-        "Implementing the contact form content. (Currently disabled due to network restrictions)",
-
-      "article h3:contains('UI/UXの改善')":
-        "UI/UX Improvement",
-      "article p:contains('ユーザー体験向上')":
-        "Redesign for better user experience.",
-
-      "article h3:contains('コンテンツ拡充')":
-        "Content Expansion",
-      "article p:contains('新しいブログ記事')":
-        "Adding new blog posts and portfolio items.",
-
-      "article h3:contains('プロダクトの拡充')":
-        "Product Expansion",
-      "article p:contains('主に下記の開発')":
-        "Mainly developing and selling:<br>- Unity games, tools<br>- UE games, tools<br>- Discord bot features",
+      ".section--recommend .section__title": "Recommended articles",
     },
 
     // -------------------------------------------------------------------------
@@ -207,7 +168,7 @@ module.exports = {
       },
 
       ".page-header h1": "Portfolio",
-      ".page-header p:contains('制作したゲーム')":
+      ".page-header p:contains('制作した公開可能')":
         "Summarizing created games, tools, and participating projects.",
       ".page-header p:contains('個人制作')":
         "Publishing personal works, indie games, and professional involvements as much as possible.",
@@ -258,7 +219,7 @@ module.exports = {
       ".page-header p:contains('お仕事のご相談')":
         "Please use the form below for work inquiries or contacting me.",
       ".page-header .text-muted":
-        'If you wish to send an email directly, please contact <a href="mailto:pankun.eng@gmail.com" class="link-text">pankun.eng@gmail.com</a>.',
+        'If the form is unavailable or you prefer email, write to <a href="mailto:pankun.dev@gmail.com" class="link-text">pankun.dev@gmail.com</a>.',
 
       ".section-header h2": "Contact Form",
 

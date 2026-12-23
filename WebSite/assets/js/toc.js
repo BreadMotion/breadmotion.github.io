@@ -82,12 +82,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (tocToggle && postSidebar && tocOverlay) {
     const openToc = () => {
+      tocToggle.setAttribute("aria-expanded", "true");
       postSidebar.classList.add("is-open");
       tocOverlay.classList.add("is-open");
       body.classList.add("no-scroll");
     };
 
     const closeToc = () => {
+      tocToggle.setAttribute("aria-expanded", "false");
       postSidebar.classList.remove("is-open");
       tocOverlay.classList.remove("is-open");
       body.classList.remove("no-scroll");
@@ -101,6 +103,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     tocOverlay.addEventListener("click", closeToc);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && postSidebar.classList.contains("is-open")) {
+        closeToc();
+        tocToggle.focus();
+      }
+    });
 
     // Close TOC when a link is clicked inside
     postSidebar

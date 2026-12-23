@@ -10,6 +10,10 @@
     justify-content: center;
 }
 
+.like-status:empty {
+    display: none;
+}
+
 /* アイコンボタン共通 */
 .btn--icon {
     display: inline-flex;

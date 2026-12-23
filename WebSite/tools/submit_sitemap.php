@@ -7,7 +7,7 @@
  */
 
 $siteUrl = "https://breadmotion.github.io/"; // Search Console に登録しているサイトの URL（末尾の / を含めて正確に）
-$credentialFile = "./tools/service_account.json";
+$credentialFile = getenv("GSC_KEY_FILE") ?: __DIR__ . "/service_account.json";
 
 require_once __DIR__ . "/../vendor/autoload.php";
 

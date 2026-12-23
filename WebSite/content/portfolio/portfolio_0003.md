@@ -18,8 +18,8 @@ thumbnail: assets/img/ogp.png
 
 自作コマンド、イベントをDiscordチャンネルから追加、実行できるようになるボットです  
 セキュリティの都合上公開は控えさせてもらいました  
-詳細は[こちら](https://breadmotion.github.io/WebSite/blog/blog_00008.html) のブログから  
+詳細は[こちら](/WebSite/blog/blog_00008.html) のブログから  
 
 ### URL
 
-[!WILDCARD](https://breadmotion.github.io/WebSite/contact.html, "Contact　Page")
+[!WILDCARD](/WebSite/contact.html "Contact　Page")

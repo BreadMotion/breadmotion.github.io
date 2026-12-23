@@ -1,4 +1,6 @@
-<html lang="ja"><head></head><body class="home">﻿
+<!doctype html>
+<html lang="ja">
+    <head>
         <!-- ========================================
              Performance: Preconnect & Preload
         ======================================== -->
@@ -10,7 +12,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet">
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-        <link rel="preload" href="assets/img/ogp.png" as="image">
+        <link rel="preload" href="assets/img/thumbnails/portfolio_0001.jpg" as="image">
 
         <!-- ========================================
              Google AdSense
@@ -21,7 +23,7 @@
              META / 基本設定
         ======================================= -->
         <meta charset="UTF-8">
-        <title>PanKUN | HomePage</title>
+        <title>PanKUN | ゲーム開発ポートフォリオ</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="PanKUN - Unity/C#/UE5を使ったゲーム開発、Discord Botやツール開発を手がけるエンジニアのポートフォリオ・技術ブログサイト。ゲームクライアント開発からCI/CDまで幅広く対応。">
         <meta name="robots" content="index, follow">
@@ -72,16 +74,12 @@
         ======================================== -->
         <link rel="stylesheet" href="assets/dist/styles.min.css">
 
-
-
-
-
         <!-- ========================================
              アイコン
         ======================================== -->
-        <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico">
-        <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32">
-        <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+        <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32">
+        <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192">
 
         <!-- ========================================
              OGP / SNSシェア設定
@@ -104,80 +102,44 @@
              Google 検索登録
         ======================================== -->
         <meta name="google-site-verification" content="2us9bSy_ytt-3S-o8CVDVK8SPFWC9G3h39tzB-TKq7c">
-    
-    
+
+        </head>
+    <body class="home">
         <div class="page-shell">
             <!-- ========================================
                  メインコンテンツ
             ======================================== -->
-            <main class="main-container">
-                <!-- ヒーローセクション -->
-                <section class="hero reveal-on-scroll">
-                    <div class="hero-main">
-                        <div id="heroSlideshow" class="hero-slideshow"></div>
-                        <div class="hero-bg-overlay"></div>
-                        <h1>PanKUN</h1>
-                        <p class="hero-subtitle">
-                            ゲームクライアント/ツール/サーバー エンジニア
-                        </p>
-
-                        <div class="hero-badges">
-                            <span class="hero-badge">Unity / C#</span>
-                            <span class="hero-badge">UE5 / C++</span>
-                            <span class="hero-badge">Rust</span>
-                            <span class="hero-badge">Webページ Js/Ts</span>
-                        </div>
-
-                        <div class="hero-social">
-                            <a href="https://github.com/breadmotion" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="GitHub">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                            </a>
-                            <a href="https://x.com/pankun2000_" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="X">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path>
-                                </svg>
-                            </a>
-                        </div>
+            <main id="main-content" class="main-container">
+                <section class="featured-work" aria-labelledby="featured-title">
+                    <div class="featured-copy">
+                        <p class="featured-author">PanKUN ／ ゲーム開発</p>
+                        <h1 id="featured-title">霊迷の湯</h1>
+                        <p class="featured-summary">温泉旅館の客室を巡り、霊現象を見つけるホラーゲーム。</p>
+                        <p class="featured-role">フルスタックエンジニア · Unity / C# · Steam</p>
+                        <a class="featured-link" data-no-preview href="portfolio/portfolio_0001.html">作品詳細を見る</a>
                     </div>
-
-                    <aside class="hero-side">
-                        <h2>最近の更新</h2>
-                        <div class="home-latest">
-                            <div class="home-latest-block">
-                                <h3 class="home-latest-title">
-                                    ブログ
-                                </h3>
-                                <ul id="homeLatestBlog" class="home-latest-list"></ul>
-                            </div>
-
-                            <div class="home-latest-block">
-                                <h3 class="home-latest-title">
-                                    プロダクト
-                                </h3>
-                                <ul id="homeLatestPortfolio" class="home-latest-list"></ul>
-                            </div>
-                        </div>
-
-                        <div class="home-xfeed-block">
-                            <h3 class="home-latest-title">X</h3>
-                            <div id="xMediaFeed" class="home-x-feed">
-                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
-                                    <a href="https://x.com/pankun2000_/status/2085574143513342190?s=20"></a>
-                                </blockquote>
-                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
-                                    <a href="https://x.com/pankun2000_/status/2079889623678144776?s=20"></a>
-                                </blockquote>
-                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
-                                    <a href="https://x.com/pankun2000_/status/2072821857447989534?s=20"></a>
-                                </blockquote>
-                            </div>
-                        </div>
-                    </aside>
+                    <img class="featured-image" src="assets/img/thumbnails/portfolio_0001.jpg" width="460" height="215" alt="" fetchpriority="high">
                 </section>
 
-                <!-- プロフィールセクション -->
+                <section class="section home-works">
+                    <h2 class="section__title">その他の作品</h2>
+                    <ul id="homeLatestPortfolio" class="home-latest-list"></ul>
+                    <a class="home-works-link" href="portfolio.html">作品一覧へ</a>
+                </section>
+
+                <section class="section home-blog">
+                    <h2 class="section__title">最近の技術記事</h2>
+                    <ul id="homeLatestBlog" class="home-latest-list"></ul>
+                    <a class="home-blog-link" href="blog.html">ブログ一覧へ</a>
+                </section>
+
+                <section class="section section--recommend reveal-on-scroll">
+                    <h2 class="section__title">
+                        おすすめ記事
+                    </h2>
+                    <div id="recommendList" class="recommend-grid"></div>
+                </section>
+
                 <section class="section section--profile reveal-on-scroll" id="about" data-disable-card-hover="">
                     <h2 class="section__title">
                         プロフィール
@@ -294,87 +256,23 @@
                     </div>
                 </section>
 
-                <!-- コンテンツ一覧セクション -->
-                <section class="section section--top-grid reveal-on-scroll">
-                    <h2 class="section__title">
-                        コンテンツ
-                    </h2>
-                    <ul class="card-list">
-                        <li>
-                            <a href="blog.html" class="card card--link">
-                                <h3>Blog</h3>
-                                <p class="text-muted">
-                                    技術メモや開発日誌など
-                                </p>
-                                <span class="card__more">
-                                    ブログ一覧へ →
-                                </span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="portfolio.html" class="card card--link">
-                                <h3>Product</h3>
-                                <p class="text-muted">
-                                    制作したゲームやツールの紹介
-                                </p>
-                                <span class="card__more">
-                                    作品一覧へ →
-                                </span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="contact.html" class="card card--link">
-                                <h3>Contact</h3>
-                                <p class="text-muted">
-                                    お仕事のご相談など
-                                </p>
-                                <span class="card__more">
-                                    お問い合わせ →
-                                </span>
-                            </a>
-                        </li>
-                    </ul>
+                <section class="section home-contact">
+                    <h2 class="section__title">お問い合わせ</h2>
+                    <a href="contact.html">ゲームやツールの開発について相談する</a>
                 </section>
-
-                <!-- おすすめ記事セクション -->
-                <section class="section section--recommend reveal-on-scroll">
-                    <h2 class="section__title">
-                        おすすめ記事
-                    </h2>
-                    <div id="recommendList" class="recommend-grid"></div>
-                </section>
-
-                <!-- 今後の展望セクション -->
-                <section class="section section--feature reveal-on-scroll" data-disable-card-hover="">
-                    <h2 class="section__title">
-                        今後の展望
-                    </h2>
-                    <div class="card-list">
-                        <article class="card">
-                            <h3>UI/UXの改善</h3>
-                            <p class="text-muted">
-                                ユーザー体験向上のためのデザイン刷新
-                            </p>
-                        </article>
-                        <article class="card">
-                            <h3>コンテンツ拡充</h3>
-                            <p class="text-muted">
-                                新しいブログ記事やプロダクトの追加
-                            </p>
-                        </article>
-                        <article class="card">
-                            <h3>プロダクトの拡充</h3>
-                            <p class="text-muted">
-                                主に下記の開発、販売を行います<br>
-                                - Unityゲーム ツール <br>
-                                - UEゲーム ツール <br>
-                                - Godotゲーム ツール
-                                - Webページの作成 <br>
-                                - チャットツールの拡張 <br>
-                                <br>
-                            </p>
-                        </article>
-                    </div>
+                <section class="section home-xfeed-block">
+                    <h2 class="section__title">X</h2>
+                    <div id="xMediaFeed" class="home-x-feed">
+                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
+                                    <a href="https://x.com/pankun2000_/status/2085574143513342190?s=20">X で投稿を見る</a>
+                                </blockquote>
+                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
+                                    <a href="https://x.com/pankun2000_/status/2079889623678144776?s=20">X で投稿を見る</a>
+                                </blockquote>
+                                <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark">
+                                    <a href="https://x.com/pankun2000_/status/2072821857447989534?s=20">X で投稿を見る</a>
+                                </blockquote>
+                            </div>
                 </section>
             </main>
         </div>
@@ -384,68 +282,13 @@
         ======================================== -->
 
 <script src="assets/dist/scripts.min.js" defer=""></script>
-<script src="assets/js/x-feed.js"></script>
+<script src="assets/js/x-feed.js" defer></script>
 
-<script>
-(function(){
-  if (!document.getElementById('xEmbedResetStyle')) {
-    var sstyle = document.createElement('style');
-    sstyle.id = 'xEmbedResetStyle';
-    sstyle.textContent = '.markdown-body blockquote.twitter-tweet, #xMediaFeed blockquote.twitter-tweet, .home-x-feed blockquote.twitter-tweet { margin: 0 !important; padding: 0 !important; border: none !important; background: transparent !important; color: inherit !important; font-style: normal !important; } .markdown-body blockquote.twitter-tweet > p, #xMediaFeed blockquote.twitter-tweet > p { margin: 0 !important; padding: 0 !important; color: inherit !important; font-style: normal !important; }';
-    document.head.appendChild(sstyle);
-  }
-  if (document.querySelector('script[src*="platform.twitter.com/widgets.js"]')) return;
-  var s = document.createElement('script');
-  s.src = 'https://platform.twitter.com/widgets.js';
-  s.charset = 'utf-8';
-  s.async = true;
-  document.head.appendChild(s);
-})();
-function ensureTwttrLoad(container){
-  function run(){
-    try{
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') {
-        window.twttr.widgets.load(container);
-      }
-    }catch(e){ console.error(e); }
-  }
-  if (window.twttr && window.twttr.ready) {
-    window.twttr.ready(run);
-  } else {
-    var tries = 0; var id = setInterval(function(){
-      if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') { run(); clearInterval(id); }
-      else if(++tries>20) clearInterval(id);
-    }, 200);
-  }
-}
-window.addEventListener('load', function(){ ensureTwttrLoad(document.body); });
-</script>
-
-
-
-<script>
-  window.addEventListener('load', function () {
-    if (typeof ensureTwttrLoad === 'function') {
-      ensureTwttrLoad(document.getElementById('xMediaFeed'));
-    } else if (window.twttr && window.twttr.widgets && typeof window.twttr.widgets.load === 'function') {
-      window.twttr.widgets.load(document.getElementById('xMediaFeed'));
-    }
-  });
-</script>
-<script src="assets/js/layout.js"></script>
-
-
-
+<script src="assets/js/layout.js" defer></script>
 
         <!-- 背景パーティクル -->
         <canvas id="menuAnimationCanvas"></canvas>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer=""></script>
-<script src="assets/js/particles.js"></script>
-
-
-
-
-
-
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer=""></script>
+<script src="assets/js/particles.js" defer></script>
 
 </body></html>

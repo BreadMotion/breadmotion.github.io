@@ -1,6 +1,7 @@
 ---
 title: 霊迷の湯
 role: Full Stack Engineer
+date: "2024-03-08"
 tech: Unity / C#
 platform: PC/Steam
 description: ８番ライクホラー

@@ -38,10 +38,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================
   function initModal() {
     // 既に存在すれば何もしない
-    if (document.querySelector(".modal-overlay")) return;
+    if (modalOverlay) return;
 
     modalOverlay = document.createElement("div");
-    modalOverlay.className = "modal-overlay";
+    modalOverlay.className = "modal-overlay portfolio-modal";
 
     modalContainer = document.createElement("div");
     modalContainer.className = "modal-container";
@@ -174,10 +174,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (detail) {
         detail.classList.remove("reveal-on-scroll");
-        fixPaths(detail);
+        fixPaths(detail, resolvedUrl);
         hookLinks(detail);
         modalContent.innerHTML = "";
         modalContent.appendChild(detail);
+        window.ensureTwttrLoad?.(detail);
       } else {
         // work-detail が見つからない場合はログを残してエラー扱いにする
         console.warn(
@@ -266,17 +267,13 @@ document.addEventListener("DOMContentLoaded", () => {
    * "../assets/" -> "assets/"
    * "../portfolio.html" -> "portfolio.html"
    */
-  function fixPaths(element) {
-    const attrs = ["src", "href"];
-    attrs.forEach((attr) => {
-      const nodes = element.querySelectorAll(`[${attr}]`);
-      nodes.forEach((node) => {
-        const val = node.getAttribute(attr);
-        if (val && val.startsWith("../")) {
-          node.setAttribute(attr, val.substring(3));
-        }
+  function fixPaths(element, detailUrl) {
+    for (const attr of ["src", "href"]) {
+      element.querySelectorAll("[" + attr + "]").forEach((node) => {
+        const value = node.getAttribute(attr);
+        if (value && !value.startsWith("#")) node.setAttribute(attr, new URL(value, detailUrl).href);
       });
-    });
+    }
   }
 
   /**
@@ -293,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // タグリンクの場合 (portfolio.html?tag=xxx)
       if (
         href &&
-        (href.startsWith("portfolio.html") ||
+        (new URL(href, location.href).pathname === "/WebSite/portfolio.html" ||
           href.startsWith("?"))
       ) {
         a.addEventListener("click", (e) => {
@@ -492,7 +489,14 @@ document.addEventListener("DOMContentLoaded", () => {
       titleRow.className = "card__title-row";
       const title = document.createElement("h3");
       title.className = "card__title";
-      title.textContent = work.title || "";
+      const titleLink = document.createElement("a");
+      titleLink.href = work.contentPath;
+      titleLink.textContent = work.title || "";
+      titleLink.dataset.noPreview = "";
+      titleLink.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
+      title.appendChild(titleLink);
       titleRow.appendChild(title);
       body.appendChild(titleRow);
 

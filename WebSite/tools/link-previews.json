@@ -1,0 +1,222 @@
+{
+  "https://ai.google.dev/gemini-api/docs/thought-signatures?hl=ja": {
+    "title": "",
+    "description": "",
+    "image": ""
+  },
+  "https://breadmotion.github.io/WebSite/blog/blog_00023.html": {
+    "title": "Zed IDE setting.jsonのすすめ | PanKUN Blog",
+    "description": "Zedのsetting.jsonの筆者の最低限のおすすめ設定を共有します",
+    "image": "https://breadmotion.github.io/WebSite/assets/img/zed_icon.png"
+  },
+  "https://breadmotion.github.io/WebSite/blog/en/blog_00023.html": {
+    "title": "Recommended Zed setting.json | PanKUN Blog",
+    "description": "I share my minimal recommended settings for Zed's setting.json",
+    "image": "https://breadmotion.github.io/WebSite/assets/img/zed_icon.png"
+  },
+  "https://en.cppreference.com/": {
+    "title": "cppreference.com",
+    "description": "",
+    "image": ""
+  },
+  "https://en.cppreference.com/w/cpp/language/storage_duration#Static_local_variables": {
+    "title": "Storage class specifiers - cppreference.com",
+    "description": "",
+    "image": ""
+  },
+  "https://en.cppreference.com/w/cpp/thread/call_once": {
+    "title": "std::call_once - cppreference.com",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Abstract_factory_pattern": {
+    "title": "Abstract factory pattern - Wikipedia",
+    "description": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Abstract_factory_UML.svg/1280px-Abstract_factory_UML.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail"
+  },
+  "https://en.wikipedia.org/wiki/Adapter_pattern": {
+    "title": "Adapter pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Bridge_pattern": {
+    "title": "Bridge pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Builder_pattern": {
+    "title": "Builder pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Composite_pattern": {
+    "title": "Composite pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Decorator_pattern": {
+    "title": "Decorator pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Design_Patterns": {
+    "title": "Design Patterns - Wikipedia",
+    "description": "",
+    "image": "https://upload.wikimedia.org/wikipedia/en/7/78/Design_Patterns_cover.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail_unscaled"
+  },
+  "https://en.wikipedia.org/wiki/Facade_pattern": {
+    "title": "Facade pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Factory_method_pattern": {
+    "title": "Factory method pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Flyweight_pattern": {
+    "title": "Flyweight pattern - Wikipedia",
+    "description": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Linux-Mint-20-MATE-writer.png/1280px-Linux-Mint-20-MATE-writer.png?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail"
+  },
+  "https://en.wikipedia.org/wiki/Prototype_pattern": {
+    "title": "Prototype pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Proxy_pattern": {
+    "title": "Proxy pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://en.wikipedia.org/wiki/Singleton_pattern": {
+    "title": "Singleton pattern - Wikipedia",
+    "description": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Singleton_UML_class_diagram.svg/1280px-Singleton_UML_class_diagram.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail"
+  },
+  "https://en.wikipedia.org/wiki/Software_design_pattern": {
+    "title": "Software design pattern - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://github.com/aadishv/vscre": {
+    "title": "GitHub - aadishv/vscre",
+    "description": "Contribute to aadishv/vscre development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/b6957b5d3ea1aa0cfea6a27a9d1dac57b7568375c166422a0dcd1fee4007219d/aadishv/vscre"
+  },
+  "https://ja.wikipedia.org/wiki/Bridge_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3": {
+    "title": "Bridge パターン - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://ja.wikipedia.org/wiki/Composite_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3": {
+    "title": "Composite パターン - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://ja.wikipedia.org/wiki/Decorator_%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3": {
+    "title": "Decorator パターン - Wikipedia",
+    "description": "",
+    "image": ""
+  },
+  "https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview": {
+    "title": "What&#39;s new in .NET 10",
+    "description": "Learn about the new features introduced in .NET 10 for the runtime, libraries, and SDK. Also find links to what&#39;s new in other areas, such as ASP.NET Core.",
+    "image": "https://learn.microsoft.com/dotnet/media/dotnet-logo.png"
+  },
+  "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14": {
+    "title": "What&#39;s new in C# 14",
+    "description": "Get an overview of the new features in C# 14. C# 14 ships with .NET 10.",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14#extension-members": {
+    "title": "What&#39;s new in C# 14",
+    "description": "Get an overview of the new features in C# 14. C# 14 ships with .NET 10.",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14#the-field-keyword": {
+    "title": "What&#39;s new in C# 14",
+    "description": "Get an overview of the new features in C# 14. C# 14 ships with .NET 10.",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://learn.microsoft.com/ja-jp/dotnet/core/whats-new/dotnet-10/overview": {
+    "title": ".NET 10 の新機能",
+    "description": "ランタイム、ライブラリ、SDK 用に .NET 10 で導入された新機能について説明します。 ASP.NET Core など、他の領域の新機能へのリンクも参照してください。",
+    "image": "https://learn.microsoft.com/dotnet/media/dotnet-logo.png"
+  },
+  "https://learn.microsoft.com/ja-jp/dotnet/csharp/whats-new/csharp-14": {
+    "title": "C# 14 の新機能",
+    "description": "C# 14 の新機能の概要について説明します。 C# 14 には .NET 10 が付属しています。",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://learn.microsoft.com/ja-jp/dotnet/csharp/whats-new/csharp-14#extension-members": {
+    "title": "C# 14 の新機能",
+    "description": "C# 14 の新機能の概要について説明します。 C# 14 には .NET 10 が付属しています。",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://learn.microsoft.com/ja-jp/dotnet/csharp/whats-new/csharp-14#the-field-keyword": {
+    "title": "C# 14 の新機能",
+    "description": "C# 14 の新機能の概要について説明します。 C# 14 には .NET 10 が付属しています。",
+    "image": "https://learn.microsoft.com/dotnet/media/logo_csharp.png"
+  },
+  "https://refactoring.guru/design-patterns/composite": {
+    "title": "Composite",
+    "description": "Composite is a structural design pattern that lets you compose objects into tree structures and then work with these structures as if they were individual objects.",
+    "image": "https://refactoring.guru/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://refactoring.guru/design-patterns/decorator": {
+    "title": "Decorator",
+    "description": "Decorator is a structural design pattern that lets you attach new behaviors to objects by placing these objects inside special wrapper objects that contain the behaviors.",
+    "image": "https://refactoring.guru/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://refactoring.guru/design-patterns/facade": {
+    "title": "Facade",
+    "description": "Facade is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of classes.",
+    "image": "https://refactoring.guru/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://refactoring.guru/design-patterns/flyweight": {
+    "title": "Flyweight",
+    "description": "Flyweight is a structural design pattern that lets you fit more objects into the available amount of RAM by sharing common parts of state between multiple objects instead of keeping all of the data in each object.",
+    "image": "https://refactoring.guru/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://refactoring.guru/design-patterns/proxy": {
+    "title": "Proxy",
+    "description": "Proxy is a structural design pattern that lets you provide a substitute or placeholder for another object. A proxy controls access to the original object, allowing you to perform something either before or after the request gets through to the original object.",
+    "image": "https://refactoring.guru/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://refactoring.guru/ja/design-patterns/decorator": {
+    "title": "Decorator",
+    "description": "Decorator（デコレーター、装飾器）は、構造に関するデザインパターンの一つで、ある振る舞いを含む特別なラッパー・オブジェクトの中にオブジェクトを配置することで、それらのオブジェクトに新しい振る舞いを付け加えます。",
+    "image": "https://refactoring.guru/ja/images/refactoring/social/facebook-share-preview.png?id=dbf9e98269595be86eb668f365be6868"
+  },
+  "https://sourcemaking.com/design_patterns/adapter": {
+    "title": "Design Patterns and Refactoring",
+    "description": "Design Patterns and Refactoring articles and guides. Design Patterns video tutorials for newbies. Simple descriptions and full source code examples in Java, C++, C#, PHP and Delphi.",
+    "image": "https://sourcemaking.com/files/v2/content/home-tb1.png?id=944b161223408e06c3c65387c36a96ea"
+  },
+  "https://zed.dev/docs/collaboration/channels#following-collaborators": {
+    "title": "Channels | Channels",
+    "description": "",
+    "image": ""
+  },
+  "https://zed.dev/docs/collaboration/overview": {
+    "title": "Overview | Collaboration",
+    "description": "",
+    "image": ""
+  },
+  "https://zed.dev/docs/configuring-zed": {
+    "title": "All Settings | All Settings",
+    "description": "",
+    "image": ""
+  },
+  "https://zed.dev/docs/key-bindings": {
+    "title": "Keybindings | Key Bindings and Shortcuts - Zed",
+    "description": "Customize Zed's keyboard shortcuts. Rebind actions, create key sequences, and set context-specific bindings.",
+    "image": ""
+  },
+  "https://zed.dev/docs/key-bindings#contexts": {
+    "title": "Keybindings | Key Bindings and Shortcuts - Zed",
+    "description": "Customize Zed's keyboard shortcuts. Rebind actions, create key sequences, and set context-specific bindings.",
+    "image": ""
+  }
+}

@@ -8,14 +8,13 @@
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/blog/en/blog_00008.html" />
     <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/blog/blog_00008.html" />
     <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/blog/en/blog_00008.html" />
-    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/blog/en/blog_00008.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/blog/blog_00008.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="preload" as="image" href="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
 
-    <script>(function(){if(window.__TWITTER_WIDGETS_LOADER)return;window.__TWITTER_WIDGETS_LOADER=true;function injectWidgets(){if(document.querySelector('script[src*="platform.x.com/widgets.js"]'))return;var s=document.createElement('script');s.src='https://platform.x.com/widgets.js';s.async=true;s.crossOrigin='anonymous';s.onload=function(){try{if(window.twttr&&window.twttr.widgets&&typeof window.twttr.widgets.load==='function'){window.twttr.widgets.load();}}catch(e){}};s.onerror=function(){console.warn('x: widgets.js failed to load');};document.head.appendChild(s);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',injectWidgets);}else{injectWidgets();}})();</script>
 
     <!-- Google AdSense -->
 <script
@@ -71,13 +70,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://breadmotion.github.io/WebSite/"
+      "item": "https://breadmotion.github.io/WebSite/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://breadmotion.github.io/WebSite/blog.html"
+      "item": "https://breadmotion.github.io/WebSite/en/blog.html"
     },
     {
       "@type": "ListItem",
@@ -95,27 +94,23 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="PanKUN" />
-    <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="../../assets/img/favicon-192.png">
-    <link rel="stylesheet" href="../../assets/css/base.css" />
-    <link rel="stylesheet" href="../../assets/css/layout.css" />
-    <link rel="stylesheet" href="../../assets/css/blog.css" />
-    <link rel="stylesheet" href="../../assets/css/preview.css" />
-    <link rel="stylesheet" href="../../assets/css/post-interactions.css" />
+    <link rel="stylesheet" href="../../assets/dist/styles.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" />
   </head>
   <body data-page="blog" data-post-id="blog_00008">
     <div class="page-shell">
-      <main class="main-container">
+      <main id="main-content" class="main-container">
         <div class="post-layout">
           <div class="post-content reveal-on-scroll">
             <article class="post-detail">
               <nav aria-label="breadcrumb" class="breadcrumb">
                 <ol class="breadcrumb__list">
-                  <li class="breadcrumb__item"><a href="../../index.html">Home</a></li>
-                  <li class="breadcrumb__item"><a href="../../blog.html">Blog</a></li>
+                  <li class="breadcrumb__item"><a href="../../en/index.html">Home</a></li>
+                  <li class="breadcrumb__item"><a href="../../en/blog.html">Blog</a></li>
                   <li class="breadcrumb__item" aria-current="page">Reevaluating Discord Bot Architecture</li>
                 </ol>
               </nav>
@@ -123,7 +118,7 @@
                 <p class="post-detail__meta">2025/02/01 / Discord</p>
                 <h1 class="post-detail__title">Reevaluating Discord Bot Architecture</h1>
                 <p class="post-detail__description">Configuration notes for Discord Bot, adding commands/events like plugins</p>
-                <p class="post-detail__tags"><a class="tag" href="../../blog.html?tag=discord">discord</a> <a class="tag" href="../../blog.html?tag=nodejs">nodejs</a> <a class="tag" href="../../blog.html?tag=architecture">architecture</a> <a class="tag" href="../../blog.html?tag=plugin">plugin</a> <a class="tag" href="../../blog.html?tag=tool">tool</a></p>
+                <p class="post-detail__tags"><a class="tag" href="../../en/blog.html?tag=discord">discord</a> <a class="tag" href="../../en/blog.html?tag=nodejs">nodejs</a> <a class="tag" href="../../en/blog.html?tag=architecture">architecture</a> <a class="tag" href="../../en/blog.html?tag=plugin">plugin</a> <a class="tag" href="../../en/blog.html?tag=tool">tool</a></p>
                 
     <div class="post-header-actions" aria-hidden="false">
       <div class="post-header-actions__left">
@@ -158,6 +153,7 @@
             <span class="icon-like" aria-hidden="true">❤</span>
             <span class="like-count">0</span>
           </button>
+          <span class="like-status" role="status"></span>
           <button type="button" class="btn btn--icon btn-bookmark" data-post-id="blog_00008" aria-pressed="false" aria-label="Bookmark">
             <span class="icon-bookmark" aria-hidden="true">🔖</span>
           </button>
@@ -217,7 +213,7 @@ By doing this, I became able to <strong>add functions without touching the Bot b
 </ul>
 <h2 id="command-plugin-structure">Command Plugin Structure</h2><h3 id="shape-of-command-module">Shape of Command Module</h3><p>Each command has a JS file roughly in this shape as a single file.</p>
 <figure class="code-block" data-lang="js"><div class="code-header"><span class="lang-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 3h20v18H2z" fill="none"/><path d="M8.5 7.3l1.8 11.2H8l-0.9-5.8L6.2 18H4.7L6.8 6.7h1.7zM15.7 7.1c1.8 0 3.1.8 3.1 2.6 0 1.2-.6 2-1.7 2.5l1.1 2.2c1-.4 1.6-1.4 1.8-2.9.2-2-1.2-3.6-4.4-3.6-2.6 0-4.1 1.2-4.1 3.1 0 1.9 1.1 2.6 2.7 3.4l1.1.5c1.5.7 2 1.3 2 2.2 0 .9-.7 1.6-1.9 1.6-1.3 0-2.1-.6-2.5-1.4l-1.5.9c.7 1.6 2.6 2.6 4.7 2.6 2.9 0 4.9-1.5 4.9-4.1 0-1.8-.9-2.9-2.6-3.7l-1.1-.5c-1.4-.6-2.1-1.2-2.1-2.1 0-.8.7-1.4 1.8-1.4z"/></svg></span><span class="lang-label">JavaScript</span></div><pre><code class="language-js">// Command/ping.js
-/** @type {import('../types').BotCommand} */
+/** @type {import(&#39;../types&#39;).BotCommand} */
 module.exports = {
   name: &quot;ping&quot;,
   description: &quot;Command for connection confirmation&quot;,
@@ -249,7 +245,7 @@ It only takes these steps now.</li>
 </ol>
 <h3 id="event-handler-structure">Event Handler Structure</h3><p>Events are also file-based with the same vibe as commands.</p>
 <figure class="code-block" data-lang="js"><div class="code-header"><span class="lang-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 3h20v18H2z" fill="none"/><path d="M8.5 7.3l1.8 11.2H8l-0.9-5.8L6.2 18H4.7L6.8 6.7h1.7zM15.7 7.1c1.8 0 3.1.8 3.1 2.6 0 1.2-.6 2-1.7 2.5l1.1 2.2c1-.4 1.6-1.4 1.8-2.9.2-2-1.2-3.6-4.4-3.6-2.6 0-4.1 1.2-4.1 3.1 0 1.9 1.1 2.6 2.7 3.4l1.1.5c1.5.7 2 1.3 2 2.2 0 .9-.7 1.6-1.9 1.6-1.3 0-2.1-.6-2.5-1.4l-1.5.9c.7 1.6 2.6 2.6 4.7 2.6 2.9 0 4.9-1.5 4.9-4.1 0-1.8-.9-2.9-2.6-3.7l-1.1-.5c-1.4-.6-2.1-1.2-2.1-2.1 0-.8.7-1.4 1.8-1.4z"/></svg></span><span class="lang-label">JavaScript</span></div><pre><code class="language-js">// Event/ready.js
-/** @type {import('../types').BotEvent} */
+/** @type {import(&#39;../types&#39;).BotEvent} */
 module.exports = {
   name: &quot;ready&quot;,
   once: true,
@@ -378,6 +374,7 @@ pm2 restart bread-bot
             <span class="icon-like" aria-hidden="true">❤</span>
             <span class="like-count">0</span>
           </button>
+          <span class="like-status" role="status"></span>
           <button type="button" class="btn btn--icon btn-bookmark" data-post-id="blog_00008" aria-pressed="false" aria-label="Bookmark">
             <span class="icon-bookmark" aria-hidden="true">🔖</span>
           </button>
@@ -385,10 +382,10 @@ pm2 restart bread-bot
       </div>
     </div>
   
-              <div class="post-detail__nav post-detail__nav--bottom"><a href="blog_00003.html" class="btn btn--prev">← Tried Creatin…</a><a href="../blog.html" class="btn btn--back">← Back to Blog</a><a href="blog_00004.html" class="btn btn--next">Tried Introdu… →</a></div>
+              <div class="post-detail__nav post-detail__nav--bottom"><a href="blog_00003.html" class="btn btn--prev">← Tried Creatin…</a><a href="../../en/blog.html" class="btn btn--back">← Back to Blog</a><a href="blog_00004.html" class="btn btn--next">Tried Introdu… →</a></div>
             </article>
           </div>
-          <aside class="post-sidebar">
+          <aside id="post-toc" class="post-sidebar">
             <div class="toc-sticky-container">
               <nav class="toc">
                 <h2 class="toc__title">Table of Contents</h2>
@@ -451,7 +448,7 @@ pm2 restart bread-bot
   </script>
       </main>
       <div class="toc-overlay"></div>
-      <button type="button" class="toc-toggle" aria-label="Open Table of Contents">
+      <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="post-toc" aria-label="Open Table of Contents">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"></path></svg>
         <span>TOC</span>
       </button>
@@ -460,43 +457,20 @@ pm2 restart bread-bot
     <!-- 生成時に埋め込むクライアント設定 -->
     <script>window.__POST_INTERACTIONS_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbyuVrlM-7-Jps0GuZxLJtGw_y5R2bouUVYapYBhk5-CFL-xUiS8bIYUlw2crFnkcrWg/exec","postId":"blog_00008"};</script>
 
-    
-    <script>
-          (function checkTwttr() {
-            if (window.twttr && window.twttr.widgets) {
-              // widgets.js の読み込み完了後に、DOM上の blockquote を全スキャンしてカード化
-              window.twttr.widgets.load();
-            } else {
-              // まだ読み込まれていない場合は 100ms 後に再試行
-              setTimeout(checkTwttr, 100);
-            }
-          })();
-        </script>
-    <script>
-          // DOMレンダリング後に X の埋め込みウィジェットをレンダリング強制実行
-          window.addEventListener('DOMContentLoaded', function() {
-            if (window.twttr && window.twttr.widgets) {
-              window.twttr.widgets.load();
-            }
-          });
-        </script>
+
+    <script src="../../assets/js/x-feed.js" defer></script>
     <script src="../../assets/js/layout.js" defer></script>
-    <script src="../../assets/js/ui.js" defer></script>
-    <script src="../../assets/js/post-interactions.js" defer></script>
-    <script src="../../assets/js/preview.js" defer></script>
+    <script src="../../assets/dist/scripts.min.js" defer></script>
     <canvas id="menuAnimationCanvas"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer></script>
     <script src="../../assets/js/particles.js" defer></script>
-    <script src="../../assets/js/toc.js" defer></script>
-    <script src="../../assets/js/recommend.js" defer></script>
-    <script src="../../assets/js/mermaid-interactions.js" defer></script>
 
     <!-- Highlight.js: syntax highlighting for code blocks -->
     <!-- Highlight.js (CDN) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" integrity="sha384-g4mRvs7AO0/Ol5LxcGyz4Doe21pVhGNnC3EQw5shw+z+aXDN86HqUdwXWO+Gz2zI" crossorigin="anonymous" defer></script>
 
     <!-- Mermaid (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js" defer></script>
+
 
     <script>
       // Ensure Highlight.js runs after it has loaded and DOM is ready
@@ -510,27 +484,13 @@ pm2 restart bread-bot
         }
       });
 
-      // Initialize mermaid when available; retry briefly if script not loaded yet
-      (function initMermaid() {
-        function tryInit() {
-          if (window.mermaid && typeof mermaid.initialize === 'function') {
-            try {
-              mermaid.initialize({ startOnLoad: false });
-              mermaid.init(undefined, document.querySelectorAll('.mermaid'));
-            } catch (e) {
-              console.error('Mermaid init failed:', e);
-            }
-          } else {
-            // retry a few times
-            setTimeout(tryInit, 200);
-          }
+      document.addEventListener("DOMContentLoaded", () => {
+        const diagrams = document.querySelectorAll(".mermaid-wrapper > div.mermaid");
+        if (diagrams.length && window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+          mermaid.run({ nodes: diagrams }).catch(console.error);
         }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', tryInit);
-        } else {
-          tryInit();
-        }
-      })();
+      });
     </script>
   </body>
 </html>

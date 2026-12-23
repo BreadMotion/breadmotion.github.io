@@ -2,7 +2,7 @@
  * top.js
  * --------------------------------------------------
  * トップページ専用スクリプト。
- * ヒーロースライドショー、最新ブログ/ポートフォリオ一覧を表示。
+ * 最新ブログ/ポートフォリオ一覧を表示。
  * --------------------------------------------------
  */
 function formatDate(dateStr) {
@@ -22,76 +22,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const portListEl = document.getElementById(
     "homeLatestPortfolio",
   );
-  const slideshowEl =
-    document.getElementById("heroSlideshow");
-
-  if (!blogListEl && !portListEl && !slideshowEl) return;
-
-  const lang = document.documentElement.lang;
-  const isEn = lang === "en";
+  if (!blogListEl && !portListEl) return;
+  const isEn = document.documentElement.lang === "en";
   const relativePrefix = isEn ? "../" : "";
-
-  if (slideshowEl) {
-    try {
-      const res = await fetch(
-        `${relativePrefix}assets/data/portfolioList.json`,
-      );
-      if (res.ok) {
-        let items = await res.json();
-        items = items.filter((item) => item.thumbnail);
-
-        if (items.length > 0) {
-          // Fisher-Yates shuffle
-          for (let i = items.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [items[i], items[j]] = [items[j], items[i]];
-          }
-
-          let currentIndex = 0;
-          const showNextSlide = () => {
-            const item = items[currentIndex];
-            const slide = document.createElement("div");
-            slide.className = "hero-slide";
-
-            let thumbUrl = item.thumbnail;
-            if (
-              isEn &&
-              thumbUrl &&
-              !thumbUrl.startsWith("http")
-            ) {
-              thumbUrl = relativePrefix + thumbUrl;
-            }
-
-            slide.style.backgroundImage = `url('${thumbUrl}')`;
-
-            slideshowEl.appendChild(slide);
-
-            // Reflow
-            void slide.offsetWidth;
-
-            slide.classList.add("active");
-
-            // 古いスライドを削除
-            setTimeout(() => {
-              while (slideshowEl.children.length > 1) {
-                slideshowEl.removeChild(
-                  slideshowEl.firstElementChild,
-                );
-              }
-            }, 2500);
-
-            currentIndex =
-              (currentIndex + 1) % items.length;
-          };
-
-          showNextSlide();
-          setInterval(showNextSlide, 6000);
-        }
-      }
-    } catch (err) {
-      console.error("Hero slideshow error:", err);
-    }
-  }
 
   if (blogListEl) {
     blogListEl.innerHTML = "";
@@ -140,7 +73,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           div.className = "home-latest-link-thumbnail";
 
           const img = document.createElement("img");
-          img.src = relativePrefix + post.thumbnail;
+          img.src = new URL(post.thumbnail || "assets/img/ogp.png", new URL(relativePrefix || "./", location.href));
+          img.alt = "";
+          img.loading = "lazy";
 
           a.appendChild(titleSpan);
           a.appendChild(metaSpan);
@@ -166,7 +101,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!res.ok) throw new Error(res.statusText);
       const works = await res.json();
 
-      const latest = works.slice(0, 3);
+      const featured = document.querySelector(".featured-link");
+      const latest = works.filter((work) => !featured || new URL(relativePrefix + work.contentPath, location.href).href !== featured.href).slice(0, 3);
 
       if (latest.length === 0) {
         portListEl.innerHTML =
@@ -178,14 +114,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           const a = document.createElement("a");
           a.setAttribute("data-no-preview", "");
-          a.href = "#";
+          a.href = relativePrefix + work.contentPath;
 
           a.addEventListener("click", (e) => {
-            e.preventDefault();
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             if (
               work.contentPath &&
               window.openPortfolioModal
             ) {
+              e.preventDefault();
               const contentPath =
                 relativePrefix + work.contentPath;
 

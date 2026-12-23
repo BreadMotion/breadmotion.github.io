@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultDiv =
     document.getElementById("contactResult");
 
-  if (!form || !submitBtn || !resultDiv) return;
+  const fields = form?.querySelector(".contact-fields");
+  if (!fields || !submitBtn || !resultDiv) return;
 
   const lang = document.documentElement.lang;
   const isEn = lang === "en";
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const messages = {
     ja: {
       maintenance:
-        "現在、お問い合わせフォームのメンテナンス中です。お手数ですがメール（pankun.eng@gmail.com）にてご連絡ください。",
+        "現在、お問い合わせフォームのメンテナンス中です。お手数ですがメール（pankun.dev@gmail.com）にてご連絡ください。",
       success:
         "お問い合わせありがとうございます。送信が完了しました。\n確認のため、自動返信メールなどは送信しておりませんのでご了承ください。",
       error:
@@ -35,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     en: {
       maintenance:
-        "The contact form is currently under maintenance. Please contact us via email (pankun.eng@gmail.com).",
+        "The contact form is currently under maintenance. Please contact us via email (pankun.dev@gmail.com).",
       success:
         "Thank you for your inquiry. Your message has been sent successfully.\nPlease note that we do not send automatic confirmation emails.",
       error:
@@ -46,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submitBtn.disabled) return;
 
     // 1. URL設定チェック
     if (!GAS_API_URL) {
@@ -71,6 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // 5. 送信
       const response = await fetch(GAS_API_URL, {
         method: "POST",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify(data),
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
@@ -92,13 +97,14 @@ document.addEventListener("DOMContentLoaded", () => {
           resJson.error || "GAS script returned error",
         );
       }
-    } catch (error) {
-      console.error("Submission failed:", error);
+    } catch {
       showResult("error", msg.error);
     } finally {
       setLoading(false);
     }
   });
+
+  fields.disabled = false;
 
   /**
    * ローディング状態の切り替え
@@ -107,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isLoading) {
       submitBtn.classList.add("is-loading");
       submitBtn.disabled = true;
-      resultDiv.style.display = "none";
+      resultDiv.className = "contact-result";
     } else {
       submitBtn.classList.remove("is-loading");
       submitBtn.disabled = false;

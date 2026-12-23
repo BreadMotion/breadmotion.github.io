@@ -8,14 +8,13 @@
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/blog/en/blog_00013.html" />
     <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/blog/blog_00013.html" />
     <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/blog/en/blog_00013.html" />
-    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/blog/en/blog_00013.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/blog/blog_00013.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="preload" as="image" href="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
 
-    <script>(function(){if(window.__TWITTER_WIDGETS_LOADER)return;window.__TWITTER_WIDGETS_LOADER=true;function injectWidgets(){if(document.querySelector('script[src*="platform.x.com/widgets.js"]'))return;var s=document.createElement('script');s.src='https://platform.x.com/widgets.js';s.async=true;s.crossOrigin='anonymous';s.onload=function(){try{if(window.twttr&&window.twttr.widgets&&typeof window.twttr.widgets.load==='function'){window.twttr.widgets.load();}}catch(e){}};s.onerror=function(){console.warn('x: widgets.js failed to load');};document.head.appendChild(s);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',injectWidgets);}else{injectWidgets();}})();</script>
 
     <!-- Google AdSense -->
 <script
@@ -71,13 +70,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://breadmotion.github.io/WebSite/"
+      "item": "https://breadmotion.github.io/WebSite/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://breadmotion.github.io/WebSite/blog.html"
+      "item": "https://breadmotion.github.io/WebSite/en/blog.html"
     },
     {
       "@type": "ListItem",
@@ -95,27 +94,23 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="PanKUN" />
-    <link rel="icon" type="image/x-icon" href="https://breadmotion.github.io/favicon.ico" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="https://breadmotion.github.io/assets/img/favicon-192.png" sizes="192x192" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="../../assets/img/favicon-192.png">
-    <link rel="stylesheet" href="../../assets/css/base.css" />
-    <link rel="stylesheet" href="../../assets/css/layout.css" />
-    <link rel="stylesheet" href="../../assets/css/blog.css" />
-    <link rel="stylesheet" href="../../assets/css/preview.css" />
-    <link rel="stylesheet" href="../../assets/css/post-interactions.css" />
+    <link rel="stylesheet" href="../../assets/dist/styles.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" />
   </head>
   <body data-page="blog" data-post-id="blog_00013">
     <div class="page-shell">
-      <main class="main-container">
+      <main id="main-content" class="main-container">
         <div class="post-layout">
           <div class="post-content reveal-on-scroll">
             <article class="post-detail">
               <nav aria-label="breadcrumb" class="breadcrumb">
                 <ol class="breadcrumb__list">
-                  <li class="breadcrumb__item"><a href="../../index.html">Home</a></li>
-                  <li class="breadcrumb__item"><a href="../../blog.html">Blog</a></li>
+                  <li class="breadcrumb__item"><a href="../../en/index.html">Home</a></li>
+                  <li class="breadcrumb__item"><a href="../../en/blog.html">Blog</a></li>
                   <li class="breadcrumb__item" aria-current="page">Improving UX by Modaling Portfolio Details</li>
                 </ol>
               </nav>
@@ -123,7 +118,7 @@
                 <p class="post-detail__meta">2025/11/27 / Technical Note</p>
                 <h1 class="post-detail__title">Improving UX by Modaling Portfolio Details</h1>
                 <p class="post-detail__description">I modalized the portfolio work details so they can be viewed without page transitions. About HTML acquisition using DOMParser and pitfalls during implementation.</p>
-                <p class="post-detail__tags"><a class="tag" href="../../blog.html?tag=javascript">javascript</a> <a class="tag" href="../../blog.html?tag=ui-ux">ui-ux</a></p>
+                <p class="post-detail__tags"><a class="tag" href="../../en/blog.html?tag=javascript">javascript</a> <a class="tag" href="../../en/blog.html?tag=ui-ux">ui-ux</a></p>
                 
     <div class="post-header-actions" aria-hidden="false">
       <div class="post-header-actions__left">
@@ -158,6 +153,7 @@
             <span class="icon-like" aria-hidden="true">❤</span>
             <span class="like-count">0</span>
           </button>
+          <span class="like-status" role="status"></span>
           <button type="button" class="btn btn--icon btn-bookmark" data-post-id="blog_00013" aria-pressed="false" aria-label="Bookmark">
             <span class="icon-bookmark" aria-hidden="true">🔖</span>
           </button>
@@ -202,7 +198,7 @@ If you display this as is in the modal of the top page (root hierarchy), the lin
 <p>Therefore, I performed path rewriting processing on the extracted DOM.</p>
 <figure class="code-block" data-lang="javascript"><div class="code-header"><span class="lang-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 7h18v2H3zM3 11h18v2H3zM3 15h18v2H3z"/></svg></span><span class="lang-label">Javascript</span></div><pre><code class="language-javascript">// Fix paths starting with &quot;../&quot;
 function fixPaths(element) {
-  const nodes = element.querySelectorAll('[src], [href]');
+  const nodes = element.querySelectorAll(&#39;[src], [href]&#39;);
   nodes.forEach((node) =&gt; {
     // Attribute value acquisition and replacement processing such as removing &quot;../&quot;
     // ...
@@ -264,6 +260,7 @@ detail.classList.remove(&quot;reveal-on-scroll&quot;);</code></pre></figure><p>W
             <span class="icon-like" aria-hidden="true">❤</span>
             <span class="like-count">0</span>
           </button>
+          <span class="like-status" role="status"></span>
           <button type="button" class="btn btn--icon btn-bookmark" data-post-id="blog_00013" aria-pressed="false" aria-label="Bookmark">
             <span class="icon-bookmark" aria-hidden="true">🔖</span>
           </button>
@@ -271,10 +268,10 @@ detail.classList.remove(&quot;reveal-on-scroll&quot;);</code></pre></figure><p>W
       </div>
     </div>
   
-              <div class="post-detail__nav post-detail__nav--bottom"><a href="blog_00011.html" class="btn btn--prev">← Story of My S…</a><a href="../blog.html" class="btn btn--back">← Back to Blog</a><a href="blog_00012.html" class="btn btn--next">Implementing … →</a></div>
+              <div class="post-detail__nav post-detail__nav--bottom"><a href="blog_00011.html" class="btn btn--prev">← Story of My S…</a><a href="../../en/blog.html" class="btn btn--back">← Back to Blog</a><a href="blog_00012.html" class="btn btn--next">Implementing … →</a></div>
             </article>
           </div>
-          <aside class="post-sidebar">
+          <aside id="post-toc" class="post-sidebar">
             <div class="toc-sticky-container">
               <nav class="toc">
                 <h2 class="toc__title">Table of Contents</h2>
@@ -337,7 +334,7 @@ detail.classList.remove(&quot;reveal-on-scroll&quot;);</code></pre></figure><p>W
   </script>
       </main>
       <div class="toc-overlay"></div>
-      <button type="button" class="toc-toggle" aria-label="Open Table of Contents">
+      <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="post-toc" aria-label="Open Table of Contents">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"></path></svg>
         <span>TOC</span>
       </button>
@@ -346,43 +343,20 @@ detail.classList.remove(&quot;reveal-on-scroll&quot;);</code></pre></figure><p>W
     <!-- 生成時に埋め込むクライアント設定 -->
     <script>window.__POST_INTERACTIONS_CONFIG = {"apiUrl":"https://script.google.com/macros/s/AKfycbyuVrlM-7-Jps0GuZxLJtGw_y5R2bouUVYapYBhk5-CFL-xUiS8bIYUlw2crFnkcrWg/exec","postId":"blog_00013"};</script>
 
-    
-    <script>
-          (function checkTwttr() {
-            if (window.twttr && window.twttr.widgets) {
-              // widgets.js の読み込み完了後に、DOM上の blockquote を全スキャンしてカード化
-              window.twttr.widgets.load();
-            } else {
-              // まだ読み込まれていない場合は 100ms 後に再試行
-              setTimeout(checkTwttr, 100);
-            }
-          })();
-        </script>
-    <script>
-          // DOMレンダリング後に X の埋め込みウィジェットをレンダリング強制実行
-          window.addEventListener('DOMContentLoaded', function() {
-            if (window.twttr && window.twttr.widgets) {
-              window.twttr.widgets.load();
-            }
-          });
-        </script>
+
+    <script src="../../assets/js/x-feed.js" defer></script>
     <script src="../../assets/js/layout.js" defer></script>
-    <script src="../../assets/js/ui.js" defer></script>
-    <script src="../../assets/js/post-interactions.js" defer></script>
-    <script src="../../assets/js/preview.js" defer></script>
+    <script src="../../assets/dist/scripts.min.js" defer></script>
     <canvas id="menuAnimationCanvas"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer></script>
     <script src="../../assets/js/particles.js" defer></script>
-    <script src="../../assets/js/toc.js" defer></script>
-    <script src="../../assets/js/recommend.js" defer></script>
-    <script src="../../assets/js/mermaid-interactions.js" defer></script>
 
     <!-- Highlight.js: syntax highlighting for code blocks -->
     <!-- Highlight.js (CDN) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" integrity="sha384-g4mRvs7AO0/Ol5LxcGyz4Doe21pVhGNnC3EQw5shw+z+aXDN86HqUdwXWO+Gz2zI" crossorigin="anonymous" defer></script>
 
     <!-- Mermaid (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js" defer></script>
+
 
     <script>
       // Ensure Highlight.js runs after it has loaded and DOM is ready
@@ -396,27 +370,13 @@ detail.classList.remove(&quot;reveal-on-scroll&quot;);</code></pre></figure><p>W
         }
       });
 
-      // Initialize mermaid when available; retry briefly if script not loaded yet
-      (function initMermaid() {
-        function tryInit() {
-          if (window.mermaid && typeof mermaid.initialize === 'function') {
-            try {
-              mermaid.initialize({ startOnLoad: false });
-              mermaid.init(undefined, document.querySelectorAll('.mermaid'));
-            } catch (e) {
-              console.error('Mermaid init failed:', e);
-            }
-          } else {
-            // retry a few times
-            setTimeout(tryInit, 200);
-          }
+      document.addEventListener("DOMContentLoaded", () => {
+        const diagrams = document.querySelectorAll(".mermaid-wrapper > div.mermaid");
+        if (diagrams.length && window.mermaid) {
+          mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+          mermaid.run({ nodes: diagrams }).catch(console.error);
         }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', tryInit);
-        } else {
-          tryInit();
-        }
-      })();
+      });
     </script>
   </body>
 </html>

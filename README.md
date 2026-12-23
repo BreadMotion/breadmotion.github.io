@@ -9,6 +9,8 @@
 
 ページは[こちら](https://breadmotion.github.io/WebSite/)
 
+更新箇所は [運用ガイド](Document/00_INDEX.md) から確認できます。[ビルドとローカル起動の手順](Document/02_プロジェクト構造.md) に沿って生成し、リポジトリ直下の入口からページを確認してください。
+
 ## CSS 未使用検出
 
 WebSite 側のビルドでは未使用 CSS の検出ができます。

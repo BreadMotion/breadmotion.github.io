@@ -14,6 +14,16 @@
 /* ==========================================================================
    1. フォームレイアウト
    ========================================================================== */
+.contact-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
 .contact-form {
     max-width: 40rem; /* 640px */
     margin: 0 auto;

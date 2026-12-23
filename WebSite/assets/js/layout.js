@@ -14,6 +14,8 @@ window.__SECTION_AD_SLOT_ID = "2824724407";
 window.__ADSENSE_CLIENT_ID = "ca-pub-5284984614496391";
 
 
+const layoutScriptUrl = document.currentScript.src;
+
 document.addEventListener("DOMContentLoaded", () => {
   const shell =
     document.querySelector(".page-shell") || document.body;
@@ -29,135 +31,19 @@ document.addEventListener("DOMContentLoaded", () => {
     return window.matchMedia("(max-width: 768px)").matches;
   }
 
-  // ヘルパー: layout.js の読み込みパスから partials の相対パスを返す（堅牢化）
   function getPartialsPath() {
-    try {
-      // 1) 最も確実: document.currentScript（外部スクリプト・インライン両対応）
-      if (
-        typeof document !== "undefined" &&
-        document.currentScript &&
-        document.currentScript.src
-      ) {
-        try {
-          const cur = document.currentScript.src || "";
-          if (cur.indexOf("layout.js") !== -1) {
-            // prefix を assets/js/layout.js 部分で切り出す。末尾スラッシュは常に確保する。
-            const prefix = cur.replace(
-              "assets/js/layout.js",
-              "",
-            );
-            return (
-              (prefix.endsWith("/") ? prefix : prefix) +
-              "partials/"
-            );
-          }
-        } catch (e) {
-          // 無視してフォールバックへ
-          if (window && window.__DEBUG_LAYOUT__) {
-            console.debug(
-              "getPartialsPath: currentScript parsing failed",
-              e,
-            );
-          }
-        }
-      }
-
-      // 2) グローバルで明示的に指定されていればそれを使う（ビルドやページで注入可能）
-      if (
-        typeof window !== "undefined" &&
-        window.__PARTIALS_PREFIX
-      ) {
-        const p = window.__PARTIALS_PREFIX;
-        const prefix = String(p).replace(/\/+$/, "") + "/";
-        return prefix + "partials/";
-      }
-
-      // 3) メタタグでページ単位に指定されていればそれを使う
-      if (typeof document !== "undefined") {
-        const meta = document.querySelector(
-          'meta[name="partials-prefix"]',
-        );
-        if (meta) {
-          const content =
-            meta.getAttribute("content") || "";
-          if (content.length > 0) {
-            const prefix =
-              content.replace(/\/+$/, "") + "/";
-            return prefix + "partials/";
-          }
-        }
-      }
-
-      // 4) 既存のスクリプトタグ探索（互換性保守）
-      if (typeof document !== "undefined") {
-        const scripts =
-          document.getElementsByTagName("script");
-        for (let i = 0; i < scripts.length; i++) {
-          const src = scripts[i].getAttribute("src");
-          if (src && src.indexOf("layout.js") !== -1) {
-            // 元の実装と互換するために assets/js/layout.js 部分を取り除く
-            try {
-              if (
-                src.indexOf("assets/js/layout.js") !== -1
-              ) {
-                const prefix = src.replace(
-                  "assets/js/layout.js",
-                  "",
-                );
-                return (
-                  (prefix.endsWith("/") ? prefix : prefix) +
-                  "partials/"
-                );
-              } else {
-                // layout.js を検出したがパスに assets/js/layout.js が含まれない場合は
-                // src のディレクトリ部分を prefix として扱う
-                const idx = src.lastIndexOf("/");
-                const dir =
-                  idx !== -1 ? src.slice(0, idx + 1) : "";
-                return (
-                  (dir.endsWith("/") ? dir : dir) +
-                  "partials/"
-                );
-              }
-            } catch (e) {
-              // 続行してフォールバック
-              if (window && window.__DEBUG_LAYOUT__) {
-                console.debug(
-                  "getPartialsPath: script scan parsing failed",
-                  e,
-                );
-              }
-            }
-          }
-        }
-      }
-    } catch (e) {
-      // ここまで来ても失敗した場合は下のフォールバックへ
-      if (
-        typeof window !== "undefined" &&
-        window.__DEBUG_LAYOUT__
-      ) {
-        console.debug(
-          "getPartialsPath: unexpected error",
-          e,
-        );
-      }
-    }
-
-    // 5) 最終フォールバック（従来の動作を保つ）
-    return "partials/";
+    const override = window.__PARTIALS_PREFIX ||
+      document.querySelector('meta[name="partials-prefix"]')?.content;
+    if (override) return override.replace(/\/+$/, "") + "/partials/";
+    return new URL("../../partials/", layoutScriptUrl).href;
   }
 
-  // ヘルパー: 指定された partial ファイル群を fetch して HTML を返す（Promise）
-  function fetchPartials(partialsPath, headerFile) {
-    return Promise.all([
-      fetch(`${partialsPath}${headerFile}`).then((r) =>
-        r.text(),
-      ),
-      fetch(`${partialsPath}footer.html`).then((r) =>
-        r.text(),
-      ),
-    ]);
+  async function fetchPartials(base, headerFile) {
+    return Promise.all([headerFile, "footer.html"].map(async (file) => {
+      const response = await fetch(base + file);
+      if (!response.ok) throw new Error(file + ": " + response.status);
+      return response.text();
+    }));
   }
 
   // ヘルパー: 現在のビューポート中央（スクロールを含めたページ座標）を返す
@@ -199,35 +85,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!langSwitch) return;
 
     const isEn = document.documentElement.lang === "en";
-    const search = window.location.search || "";
-    const targetUrl = isEn
-      ? `../${currentPath}${search}`
-      : `en/${currentPath}${search}`;
-
-    langSwitch.setAttribute("href", targetUrl);
-    langSwitch.dataset.langTarget = targetUrl;
-
-    if (langSwitch.dataset.langSwitchBound === "true") {
+    const isWork = location.pathname.includes("/portfolio/");
+    if (isWork) {
+      langSwitch.href = "/WebSite/en/portfolio.html";
+      langSwitch.setAttribute("aria-label", "作品一覧を英語で表示");
       return;
     }
-    langSwitch.dataset.langSwitchBound = "true";
-
-    langSwitch.addEventListener(
-      "click",
-      function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const href =
-          this.getAttribute("href") ||
-          this.dataset.langTarget;
-
-        if (href && href !== "#") {
-          window.location.assign(href);
-        }
-      },
-      { capture: true },
-    );
+    const target = isEn ? "../" + currentPath : "en/" + currentPath;
+    langSwitch.href = target + location.search + location.hash;
   }
 
   // 初期化: ナビゲーションのアクティブリンク判定
@@ -276,28 +141,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const siteNav = document.querySelector(".site-nav");
     if (!navToggle || !siteNav) return;
 
-    navToggle.addEventListener("click", () => {
-      navToggle.classList.toggle("is-active");
-      siteNav.classList.toggle("is-open");
-      document.documentElement.classList.toggle(
-        "no-scroll",
-        siteNav.classList.contains("is-open"),
-      );
-      document.body.classList.toggle(
-        "no-scroll",
-        siteNav.classList.contains("is-open"),
-      );
+    function setOpen(open) {
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.classList.toggle("is-active", open);
+      siteNav.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("no-scroll", open);
+      document.body.classList.toggle("no-scroll", open);
+    }
+    navToggle.addEventListener("click", () => setOpen(!siteNav.classList.contains("is-open")));
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
     });
-
-    siteNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.classList.remove("is-active");
-        siteNav.classList.remove("is-open");
-        document.documentElement.classList.remove(
-          "no-scroll",
-        );
-        document.body.classList.remove("no-scroll");
-      });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+        setOpen(false);
+        navToggle.focus();
+      }
+    });
+    window.matchMedia("(max-width: 768px)").addEventListener("change", () => {
+      if (siteNav.classList.contains("is-open")) setOpen(false);
     });
   }
 
@@ -309,8 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return `
       <div class="section-ad-slot__placeholder" data-section-ad-placeholder>
-        <span class="section-ad-slot__label">スポンサー広告</span>
-        <span class="section-ad-slot__copy">セクション間に広告を配置します</span>
+        <span class="section-ad-slot__label">${lang === "en" ? "Advertisement" : "スポンサー広告"}</span>
       </div>
       <ins
         class="adsbygoogle"
@@ -406,6 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setupSectionAds() {
+    if (["localhost", "127.0.0.1"].includes(location.hostname)) return;
     if (document.querySelector(".section-ad-slot")) {
       return;
     }
@@ -670,36 +532,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetchPartials(pathToPartials, headerFile)
     .then(([headerHtml, footerHtml]) => {
-      // モバイルでは bread-pet のマークアップ自体を挿入しない（CSS/transform 等の影響を排除）
-      if (isMobileViewport()) {
-        try {
-          headerHtml = headerHtml.replace(
-            /<div\s+id=["']bread-pet["'][\s\S]*?<\/div>\s*/i,
-            "",
-          );
-        } catch (e) {
-          // 正規表現での置換に失敗しても後続の安全策があるため続行
-        }
-      }
-
       shell.insertAdjacentHTML("afterbegin", headerHtml);
       shell.insertAdjacentHTML("afterend", footerHtml);
-
-      // モバイル専用: overflow-x を強制的に隠す（レイアウトの横はみ出し対策）
-      if (isMobileViewport()) {
-        try {
-          const style = document.createElement("style");
-          style.setAttribute(
-            "data-generated-by",
-            "layout.js:mobile-overflow",
-          );
-          style.textContent =
-            "@media (max-width: 768px){html,body{overflow-x: hidden !important;}}";
-          document.head.appendChild(style);
-        } catch (e) {
-          // 無視
-        }
-      }
 
       // 初期化
       setupLanguageSwitch(currentPath);

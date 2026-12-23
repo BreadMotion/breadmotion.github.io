@@ -1,11 +1,12 @@
 <!-- ========================================
      サイトヘッダー
 ======================================== -->
+<a class="skip-link" href="#main-content">本文へ移動</a>
 <header class="site-header">
     <div class="site-header__inner">
         <!-- ロゴ -->
         <a
-            href="https://breadmotion.github.io/WebSite/index.html"
+            href="/WebSite/index.html"
             class="site-logo"
         >
             <span class="site-logo__mark">P</span>
@@ -14,31 +15,31 @@
 
         <!-- モバイルメニュートグル -->
         <button
-            class="nav-toggle"
-            aria-label="Toggle navigation"
+            class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+            aria-label="メニューを開閉"
         >
             <span class="nav-toggle__icon"></span>
         </button>
 
         <!-- ナビゲーション -->
-        <nav class="site-nav">
+        <nav id="site-nav" class="site-nav">
             <a
-                href="https://breadmotion.github.io/WebSite/index.html"
+                href="/WebSite/index.html"
                 data-nav="index.html"
                 >Home</a
             >
             <a
-                href="https://breadmotion.github.io/WebSite/blog.html"
+                href="/WebSite/blog.html"
                 data-nav="blog.html"
                 >Blog</a
             >
             <a
-                href="https://breadmotion.github.io/WebSite/portfolio.html"
+                href="/WebSite/portfolio.html"
                 data-nav="portfolio.html"
                 >Product</a
             >
             <a
-                href="https://breadmotion.github.io/WebSite/contact.html"
+                href="/WebSite/contact.html"
                 data-nav="contact.html"
                 >Contact</a
             >
@@ -68,7 +69,7 @@
                 <span class="lang-option active">JP</span>
                 <span class="lang-sep">/</span>
                 <a
-                    href="https://breadmotion.github.io/WebSite/en/index.html"
+                    href="/WebSite/en/index.html"
                     class="lang-option lang-switch"
                     >EN</a
                 >

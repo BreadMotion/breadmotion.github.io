@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return {
             ...p,
             thumbnail: p.thumbnail
-              ? `${relativePrefix}${p.thumbnail}`
+              ? new URL(p.thumbnail, new URL(relativePrefix, location.href)).href
               : p.thumbnail,
             contentPath: p.contentPath
               ? `${relativePrefix}${p.contentPath}`

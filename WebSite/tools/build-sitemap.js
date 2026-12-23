@@ -4,13 +4,14 @@
  * @summary
  *   - プロジェクトルートから再帰的に HTML ファイルを収集
  *   - node_modules, .git, tools などの除外ディレクトリをスキップ
- *   - 各 URL の lastmod を更新日時から取得
+ *   - 公開ページの URL を安定した順序で出力
  * @recent_changes
  *   - 簡易ロガー関数を追加（本番環境では verbose ログを抑制）
  *   - 冗長なコンソール出力を削減
  */
 
 const fs = require("fs");
+const writeOutput = require("./write-output");
 const path = require("path");
 
 // ───────────────────────────────────────────────────────────────
@@ -31,6 +32,7 @@ const OUTPUT = path.join(ROOT, "sitemap.xml");
 
 // スキャンから完全に除外するディレクトリ名
 const IGNORE_DIRS = new Set([
+  "vendor",
   "node_modules",
   ".git",
   ".github",
@@ -42,6 +44,8 @@ const IGNORE_DIRS = new Set([
 
 // スキャンから除外するファイル名
 const IGNORE_FILES = new Set([
+  "products.html",
+  "blog.amp.html",
   "sitemap.xml", // 生成物自体は除外
   "package.json",
   "package-lock.json",
@@ -90,6 +94,7 @@ function collectHtmlFiles(
 
   for (const entry of entries) {
     if (
+      entry.name.startsWith(".") ||
       IGNORE_DIRS.has(entry.name) ||
       IGNORE_FILES.has(entry.name)
     ) {
@@ -116,7 +121,7 @@ function collectHtmlFiles(
 }
 
 // プロジェクトのルートからHTMLファイルのスキャンを開始
-const htmlFiles = collectHtmlFiles(ROOT);
+const htmlFiles = collectHtmlFiles(ROOT).filter((file) => file !== "index.html").sort();
 
 /**
  * 相対パスから完全な公開URLを生成する
@@ -144,26 +149,8 @@ function toUrl(relPath) {
   return `${BASE_URL}/${urlPath}`;
 }
 
-/**
- * DateオブジェクトをYYYY-MM-DD形式の文字列にフォーマットする
- * @param {Date} d
- * @returns {string}
- */
-function formatDate(d) {
-  return d.toISOString().split("T")[0];
-}
-
-const urlEntries = htmlFiles.map((relPath) => {
-  const filePath = path.join(ROOT, relPath);
-  const stat = fs.statSync(filePath);
-  const lastmod = formatDate(stat.mtime);
-  const loc = escapeXml(toUrl(relPath));
-
-  return `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
-  </url>`;
-});
+// A build timestamp does not identify a content change.
+const urlEntries = htmlFiles.map((file) => `  <url><loc>${escapeXml(toUrl(file))}</loc></url>`);
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -171,7 +158,7 @@ ${urlEntries.join("\n")}
 </urlset>
 `;
 
-fs.writeFileSync(OUTPUT, xml.trim(), "utf8");
+writeOutput(OUTPUT, xml);
 logger.success(`Sitemap generated: ${OUTPUT}`);
 logger.info("Included URLs:");
 htmlFiles.forEach((rel) => logger.info(` - ${toUrl(rel)}`));

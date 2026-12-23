@@ -109,7 +109,8 @@
    ========================================================================== */
 .site-nav {
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 1.1rem;
     flex-wrap: wrap;
     justify-content: flex-end;
 }
@@ -288,10 +289,7 @@ footer,
     font-size: 0.875rem;
     flex-shrink: 0;
 
-    /* sticky で画面下に固定 */
-    position: sticky;
-    bottom: 0;
-    z-index: 100; /* ヘッダーと同等のレイヤーに配置 */
+
 }
 
 .site-footer__inner {
@@ -409,7 +407,7 @@ footer,
     }
 
     .site-nav {
-        display: flex;
+        display: none;
         position: fixed;
         top: 0;
         right: -100%;
@@ -441,6 +439,7 @@ footer,
     }
 
     .site-nav.is-open {
+        display: flex;
         right: 0;
         visibility: visible;
         transition-delay: 0s;
@@ -505,13 +504,6 @@ body.no-scroll .site-header {
 }
 
 /* メニュー展開時はフッターも固定に切り替える（ヘッダーと同様の挙動） */
-body.no-scroll .site-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-}
-
 /* footer が固定表示になると main の下部が隠れる場合があるため、
    必要に応じてページのコンテンツ側で padding-bottom を調整してください。
    このCSSはレイアウトを大きく変更しないよう、既存の構造に合わせて
@@ -1061,3 +1053,15 @@ body.no-scroll .site-footer {
         padding: 0.9rem 1rem;
     }
 }
+
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10000;
+    transform: translateY(-160%);
+    padding: 0.6rem 1rem;
+    background: white;
+    color: black;
+}
+.skip-link:focus { transform: translateY(0); }
