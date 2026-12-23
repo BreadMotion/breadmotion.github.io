@@ -1,6 +1,6 @@
 # X の埋め込み
 
-トップに掲載する投稿は、日本語の [トップページ](../WebSite/index.html) の `#xMediaFeed` で管理します。投稿を差し替えたら `WebSite/` で `npm run build:static` を実行し、英語トップにも反映します。
+トップに掲載する投稿は、日本語の [トップページ](../WebSite/index.html) の `#xMediaFeed` で管理します。投稿を差し替えたら `WebSite/` で `npm run build:static` を実行し、英語トップにも反映します。日本語トップは元の投稿を埋め込みます。英語トップは英語の説明付きリンクで映像や投稿に案内します。差し替えた投稿には [英語表示の設定](../WebSite/tools/locales/static.js) で内容に合ったリンク名を付けます。
 
 記事・作品では Markdown に投稿 URL または埋め込み HTML を記載します。
 

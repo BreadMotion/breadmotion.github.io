@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (latest.length === 0) {
         blogListEl.innerHTML =
-          "<li>まだ記事がありません。</li>";
+          isEn ? "<li>No articles yet.</li>" : "<li>まだ記事がありません。</li>";
       } else {
         latest.forEach((post) => {
           const li = document.createElement("li");
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.error("home latest blog error:", err);
       blogListEl.innerHTML =
-        "<li>ブログ一覧を読み込めませんでした。</li>";
+        isEn ? "<li>Could not load the articles.</li>" : "<li>ブログ一覧を読み込めませんでした。</li>";
     }
   }
 
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     portListEl.innerHTML = "";
     try {
       const res = await fetch(
-        `${relativePrefix}assets/data/portfolioList.json`,
+        `${relativePrefix}assets/data/portfolioList${isEn ? "_en" : ""}.json`,
       );
       if (!res.ok) throw new Error(res.statusText);
       const works = await res.json();
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (latest.length === 0) {
         portListEl.innerHTML =
-          "<li>まだ作品がありません。</li>";
+          isEn ? "<li>No projects yet.</li>" : "<li>まだ作品がありません。</li>";
       } else {
         latest.forEach((work) => {
           const li = document.createElement("li");
@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (err) {
       console.error("home latest portfolio error:", err);
       portListEl.innerHTML =
-        "<li>作品一覧を読み込めませんでした。</li>";
+        isEn ? "<li>Could not load the projects.</li>" : "<li>作品一覧を読み込めませんでした。</li>";
     }
   }
 });

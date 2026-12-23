@@ -58,7 +58,15 @@ function processFile(filename) {
   const locale = locales.en;
   applyTranslations(document, locale.common);
   applyTranslations(document, locale[filename.replace(".html", "")]);
+  // External embeds display the author's original text. Keep the translated link on the English home page.
+  for (const embed of document.querySelectorAll("#xMediaFeed blockquote")) {
+    const link = embed.querySelector("a[href]");
+    if (link) embed.replaceWith(link);
+  }
   adjustPaths(document);
+  if (filename === "portfolio.html" || filename === "index.html") {
+    translatePortfolioMetadata(document);
+  }
 
   document.querySelector('link[rel="amphtml"]')?.remove();
   const enUrl = `${BASE_URL}/en/${filename}`;
@@ -93,11 +101,35 @@ function applyTranslations(document, translations = {}) {
   }
 }
 
+function translatePortfolioMetadata(document) {
+  const englishUrl = url => url.replace(BASE_URL + "/", BASE_URL + "/en/");
+  for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+    const schema = JSON.parse(script.textContent);
+    schema.inLanguage = "en";
+    if (schema.url) schema.url = englishUrl(schema.url);
+    if (schema["@type"] === "CollectionPage") {
+      schema.name = "PanKUN Portfolio";
+      schema.description = document.querySelector('meta[name="description"]').content;
+    }
+    if (schema["@type"] === "BreadcrumbList") {
+      for (const item of schema.itemListElement) {
+        item.name = item.position === 1 ? "Home" : "Portfolio";
+        item.item = englishUrl(item.item);
+      }
+    }
+    if (schema["@type"] === "ItemList") {
+      schema.name = "PanKUN Projects";
+      for (const item of schema.itemListElement) item.url = englishUrl(item.url);
+    }
+    script.textContent = "\n" + JSON.stringify(schema, null, 2) + "\n        ";
+  }
+}
+
 function adjustPaths(document) {
   for (const attr of ["src", "href", "data-nav"]) {
     for (const el of document.querySelectorAll(`[${attr}]`)) {
       const value = el.getAttribute(attr);
-      if (/^(?:assets|partials|portfolio)\//.test(value) || value === "favicon.ico") {
+      if (/^(?:assets|partials)\//.test(value) || value === "favicon.ico") {
         el.setAttribute(attr, `../${value}`);
       }
     }

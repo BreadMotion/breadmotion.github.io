@@ -23,78 +23,106 @@
 
         <!-- JSON-LD: CollectionPage -->
         <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": "PanKUN Product",
-                "description": "PanKUN Product - 制作した公開可能な作品・商品一覧",
-                "url": "https://breadmotion.github.io/WebSite/portfolio.html",
-                "author": {
-                    "@type": "Person",
-                    "name": "PanKUN",
-                    "url": "https://breadmotion.github.io/WebSite/",
-                    "sameAs": [
-                        "https://github.com/breadmotion",
-                        "https://x.com/pankun2000_"
-                    ]
-                }
-            }
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "PanKUN Portfolio",
+  "description": "Engineer PanKUN Portfolio List",
+  "url": "https://breadmotion.github.io/WebSite/en/portfolio.html",
+  "author": {
+    "@type": "Person",
+    "name": "PanKUN",
+    "url": "https://breadmotion.github.io/WebSite/",
+    "sameAs": [
+      "https://github.com/breadmotion",
+      "https://x.com/pankun2000_"
+    ]
+  },
+  "inLanguage": "en"
+}
         </script>
         <!-- JSON-LD: BreadcrumbList -->
         <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "ホーム",
-                        "item": "https://breadmotion.github.io/WebSite/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "ポートフォリオ",
-                        "item": "https://breadmotion.github.io/WebSite/portfolio.html"
-                    }
-                ]
-            }
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://breadmotion.github.io/WebSite/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Portfolio",
+      "item": "https://breadmotion.github.io/WebSite/en/portfolio.html"
+    }
+  ],
+  "inLanguage": "en"
+}
         </script>
         <!-- JSON-LD: ItemList (portfolio items) -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "ItemList",
-                "name": "PanKUN 作品一覧",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "url": "https://breadmotion.github.io/WebSite/portfolio/portfolio_0001.html"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "url": "https://breadmotion.github.io/WebSite/portfolio/portfolio_0002.html"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "url": "https://breadmotion.github.io/WebSite/portfolio/portfolio_0003.html"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 4,
-                        "url": "https://breadmotion.github.io/WebSite/portfolio/portfolio_0004.html"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 5,
-                        "url": "https://breadmotion.github.io/WebSite/portfolio/portfolio_0005.html"
-                    }
-                ]
-            }
+        <script id="portfolio-items" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "PanKUN Projects",
+  "inLanguage": "en",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0001.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0009.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0008.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0007.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0006.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0005.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0004.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0003.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0002.html"
+    }
+  ]
+}
         </script>
 
         <!-- 共通CSS -->
@@ -179,5 +207,6 @@
         <canvas id="menuAnimationCanvas"></canvas>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer=""></script>
 <script src="../assets/js/particles.js" defer=""></script>
+
 
 </body></html>

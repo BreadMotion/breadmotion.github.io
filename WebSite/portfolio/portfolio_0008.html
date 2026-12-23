@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <title>メッシュ切断モジュール | PanKUN Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="メッシュを切断し剛体を増やすランタイムメッシュ編集機能" />
+    <meta name="description" content="カメラ上のドラッグで3Dメッシュを切り、切断後の各部品を独立した剛体として動かす Unity の試作です。" />
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0008.html" />
+    <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0008.html" />
+    <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0008.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0008.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -14,7 +17,7 @@
 
 
     <meta property="og:title" content="メッシュ切断モジュール | PanKUN Portfolio" />
-    <meta property="og:description" content="メッシュを切断し剛体を増やすランタイムメッシュ編集機能" />
+    <meta property="og:description" content="カメラ上のドラッグで3Dメッシュを切り、切断後の各部品を独立した剛体として動かす Unity の試作です。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://breadmotion.github.io/WebSite/portfolio/portfolio_0008.html" />
     <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
@@ -25,14 +28,15 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="メッシュ切断モジュール" />
-    <meta name="twitter:description" content="メッシュを切断し剛体を増やすランタイムメッシュ編集機能" />
+    <meta name="twitter:description" content="カメラ上のドラッグで3Dメッシュを切り、切断後の各部品を独立した剛体として動かす Unity の試作です。" />
     <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
 
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "メッシュ切断モジュール",
-  "description": "メッシュを切断し剛体を増やすランタイムメッシュ編集機能",
+  "description": "カメラ上のドラッグで3Dメッシュを切り、切断後の各部品を独立した剛体として動かす Unity の試作です。",
+  "inLanguage": "ja",
   "image": [
     "https://breadmotion.github.io/WebSite/assets/img/ogp.png"
   ],
@@ -59,24 +63,24 @@
       <main id="main-content" class="main-container">
         <article class="work-detail reveal-on-scroll">
           <header class="work-detail__header">
-            <p class="work-detail__meta">Other / Role: Client Engineer</p>
+            <p class="work-detail__meta">Other / 担当: メッシュ処理・物理挙動の実装</p>
             <h1 class="work-detail__title">メッシュ切断モジュール</h1>
-            <p class="work-detail__description">メッシュを切断し剛体を増やすランタイムメッシュ編集機能</p>
-            <p class="work-detail__meta">Tech: Unity / C#</p>
+            <p class="work-detail__description">カメラ上のドラッグで3Dメッシュを切り、切断後の各部品を独立した剛体として動かす Unity の試作です。</p>
+            <p class="work-detail__meta">使用技術: Unity / C#</p>
             <p class="work-detail__tags"><a class="tag" href="../portfolio.html?tag=develop">develop</a> <a class="tag" href="../portfolio.html?tag=tool">tool</a></p>
           </header>
 
           <section class="work-detail__body markdown-body">
-<h2 id="開発元--pankundev">開発元 : PanKUN.dev</h2>
-<p>リリースの予定などはありません。<br>技術研究の一環で作成しました。  </p>
-<h2 id="概要">概要</h2>
-<p>カメラの中心でD&amp;Dで切断する３D板を算出 (この板は描画されていません。)<br>この板に沿ってメッシュを分割しGameObjectとしても分割、剛体も別々に動くようにして、切られたオブジェクトの動作を忠実に再現しました。  </p>
-<p>ECS や GPGPU などプロジェクト要件に合わせた実装を行えば高速化、最適化の予知があります。  </p>
-<h2 id="その他-sns">その他 SNS</h2>
+<h2 id="ドラッグから切断面を求める">ドラッグから切断面を求める</h2>
+<p>画面上で引いた線を、カメラから見た3D空間の切断面に変換しました。切断面自体は表示せず、プレイヤーのドラッグに沿って対象のメッシュを分割します。</p>
+<h2 id="切った後の動き">切った後の動き</h2>
+<p>分割した形状ごとに GameObject と Rigidbody を持たせ、各部品が独立して落下・回転できるようにしました。切り口だけでなく、手を離した後の動きまで確認できる研究用の試作です。対象数を増やす場合の ECS や GPU の利用は今後の検討項目です。</p>
+<h2 id="関連リンク・開発記録">関連リンク・開発記録</h2>
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">WIP<br>お遊び実装<a href="https://x.com/hashtag/indiegame?src=hash&amp;ref_src=twsrc%5Etfw">#indiegame</a> <a href="https://x.com/hashtag/IndieGameDev?src=hash&amp;ref_src=twsrc%5Etfw">#IndieGameDev</a> <a href="https://t.co/D1s2jhgJCL">pic.twitter.com/D1s2jhgJCL</a></p>&mdash; PanKUN.Dev (@pankun2000_) <a href="https://x.com/pankun2000_/status/1773195103894409467?ref_src=twsrc%5Etfw">March 28, 2024</a></blockquote>
 
           </section>
         </article>
+        <p><a href="../portfolio.html">作品一覧へ戻る</a></p>
       </main>
     </div>
 

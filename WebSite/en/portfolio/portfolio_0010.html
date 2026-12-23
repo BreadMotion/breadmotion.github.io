@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <title>GPU Physics with XPBD and Custom Rendering | PanKUN Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects." />
+    <link rel="canonical" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+    <link rel="preload" as="image" href="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
+
+
+    <meta property="og:title" content="GPU Physics with XPBD and Custom Rendering | PanKUN Portfolio" />
+    <meta property="og:description" content="A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html" />
+    <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="PanKUN" />
+    <meta property="og:email" content="pankun.dev@gmail.com" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GPU Physics with XPBD and Custom Rendering" />
+    <meta name="twitter:description" content="A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects." />
+    <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "GPU Physics with XPBD and Custom Rendering",
+  "description": "A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects.",
+  "inLanguage": "en",
+  "image": [
+    "https://breadmotion.github.io/WebSite/assets/img/ogp.png"
+  ],
+  "url": "https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html",
+  "author": {
+    "@type": "Person",
+    "name": "PanKUN",
+    "url": "https://breadmotion.github.io/WebSite/",
+    "sameAs": [
+      "https://github.com/breadmotion",
+      "https://x.com/pankun2000_"
+    ]
+  }
+}</script>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/WebSite/assets/img/favicon-192.png" sizes="192x192" />
+
+    <link rel="stylesheet" href="../../assets/dist/styles.min.css" />
+  </head>
+  <body data-page="portfolio">
+    <div class="page-shell">
+      <main id="main-content" class="main-container">
+        <article class="work-detail reveal-on-scroll">
+          <header class="work-detail__header">
+            <p class="work-detail__meta">Plugin / Role: GPU physics and rendering</p>
+            <h1 class="work-detail__title">GPU Physics with XPBD and Custom Rendering</h1>
+            <p class="work-detail__description">A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects.</p>
+            <p class="work-detail__meta">Technology: Unity / C# / ShaderLab / HLSL</p>
+            <p class="work-detail__tags"><a class="tag" href="../portfolio.html?tag=develop">develop</a> <a class="tag" href="../portfolio.html?tag=game">game</a> <a class="tag" href="../portfolio.html?tag=module">module</a></p>
+          </header>
+
+          <section class="work-detail__body markdown-body">
+<h2 id="making-a-pile-of-debris-playable">Making a pile of debris playable</h2>
+<p>I wanted an incremental game to treat a large pile of scrap as individual objects that could take part in gameplay. I built this Unity module to explore how many pieces could move together.</p>
+<h2 id="keeping-physics-and-rendering-on-the-gpu">Keeping physics and rendering on the GPU</h2>
+<p>I implemented XPBD physics in a compute shader and fed the resulting positions and orientations directly into my renderer. That path requires zero CPU readbacks of the transforms.</p>
+<p>In one development test the prototype handled 300,000 pieces of debris. Its rigid-body motion is less precise than Unity Physics. For this use case, I prioritised the number of pieces that could move together.</p>
+<p><a href="https://x.com/pankun2000_/status/2093394096668987783">Read the development test note</a></p>
+
+          </section>
+        </article>
+        <p><a href="../portfolio.html">Back to all projects</a></p>
+      </main>
+    </div>
+
+
+    <script src="../../assets/js/x-feed.js" defer></script>
+    <script src="../../assets/js/layout.js" defer></script>
+    <script src="../../assets/dist/scripts.min.js" defer></script>
+
+    <canvas id="menuAnimationCanvas"></canvas>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js" integrity="sha384-DNa3EMEwCbXdWesI58M+KapvoPndaEq/H61SjvIbqhxlLG0vGzqAF3htFLNBL+Z2" crossorigin="anonymous" defer></script>
+    <script src="../../assets/js/particles.js" defer></script>
+  </body>
+</html>

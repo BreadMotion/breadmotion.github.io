@@ -2,10 +2,13 @@
 <html lang="ja">
   <head prefix="og: https://ogp.me/ns#">
     <meta charset="UTF-8" />
-    <title>GPGPU物理演算(XPBD) + 自作描画 | PanKUN Portfolio</title>
+    <title>GPGPU物理演算（XPBD）と自作描画 | PanKUN Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="コンピュートシェーダーで物理演算によるオブジェクトのTransform計算から描画までをGPUで完結させてリバック０回のゲームオブジェクトの実装" />
+    <meta name="description" content="XPBD の物理演算結果を GPU 上で直接描画する Unity モジュール。開発時の検証では30万個のオブジェクトを扱いました。" />
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0010.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -13,8 +16,8 @@
     <link rel="preload" as="image" href="https://breadmotion.github.io/WebSite/assets/img/ogp.png">
 
 
-    <meta property="og:title" content="GPGPU物理演算(XPBD) + 自作描画 | PanKUN Portfolio" />
-    <meta property="og:description" content="コンピュートシェーダーで物理演算によるオブジェクトのTransform計算から描画までをGPUで完結させてリバック０回のゲームオブジェクトの実装" />
+    <meta property="og:title" content="GPGPU物理演算（XPBD）と自作描画 | PanKUN Portfolio" />
+    <meta property="og:description" content="XPBD の物理演算結果を GPU 上で直接描画する Unity モジュール。開発時の検証では30万個のオブジェクトを扱いました。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://breadmotion.github.io/WebSite/portfolio/portfolio_0010.html" />
     <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
@@ -24,15 +27,16 @@
     <meta property="og:email" content="pankun.dev@gmail.com" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GPGPU物理演算(XPBD) + 自作描画" />
-    <meta name="twitter:description" content="コンピュートシェーダーで物理演算によるオブジェクトのTransform計算から描画までをGPUで完結させてリバック０回のゲームオブジェクトの実装" />
+    <meta name="twitter:title" content="GPGPU物理演算（XPBD）と自作描画" />
+    <meta name="twitter:description" content="XPBD の物理演算結果を GPU 上で直接描画する Unity モジュール。開発時の検証では30万個のオブジェクトを扱いました。" />
     <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
 
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "GPGPU物理演算(XPBD) + 自作描画",
-  "description": "コンピュートシェーダーで物理演算によるオブジェクトのTransform計算から描画までをGPUで完結させてリバック０回のゲームオブジェクトの実装",
+  "name": "GPGPU物理演算（XPBD）と自作描画",
+  "description": "XPBD の物理演算結果を GPU 上で直接描画する Unity モジュール。開発時の検証では30万個のオブジェクトを扱いました。",
+  "inLanguage": "ja",
   "image": [
     "https://breadmotion.github.io/WebSite/assets/img/ogp.png"
   ],
@@ -59,28 +63,25 @@
       <main id="main-content" class="main-container">
         <article class="work-detail reveal-on-scroll">
           <header class="work-detail__header">
-            <p class="work-detail__meta">Plugin / Role: Client Engineer</p>
-            <h1 class="work-detail__title">GPGPU物理演算(XPBD) + 自作描画</h1>
-            <p class="work-detail__description">コンピュートシェーダーで物理演算によるオブジェクトのTransform計算から描画までをGPUで完結させてリバック０回のゲームオブジェクトの実装</p>
-            <p class="work-detail__meta">Tech: Unity / C# / ShaderLab　/ hlml</p>
+            <p class="work-detail__meta">Plugin / 担当: GPU物理演算・描画の実装</p>
+            <h1 class="work-detail__title">GPGPU物理演算（XPBD）と自作描画</h1>
+            <p class="work-detail__description">XPBD の物理演算結果を GPU 上で直接描画する Unity モジュール。開発時の検証では30万個のオブジェクトを扱いました。</p>
+            <p class="work-detail__meta">使用技術: Unity / C# / ShaderLab / HLSL</p>
             <p class="work-detail__tags"><a class="tag" href="../portfolio.html?tag=develop">develop</a> <a class="tag" href="../portfolio.html?tag=game">game</a> <a class="tag" href="../portfolio.html?tag=module">module</a></p>
           </header>
 
           <section class="work-detail__body markdown-body">
-<h2 id="開発元--pankundev">開発元 : PanKUN.dev</h2>
-<p>リリースの予定などはありません。<br>技術研究の一環で作成しました。  </p>
-<h2 id="概要">概要</h2>
-<p>3桁万の剛体オブジェクトを扱うゲームを作成できるようにするために作成したモジュールです。</p>
-<p>インクリメントゲームやインフレゲームで新しい領域として&quot;扱うゲームロジック関与オブジェクトの母数を圧倒的に増やす&quot;のを目的として実装しました。</p>
-<h2 id="経緯">経緯</h2>
-<p>昨今海外の何人かの技術開発者が大量の数百万のオブジェクトに対して一つづつ攻撃やインタラクト可能な実装をしている投稿が増えました。</p>
-<p>そう言われてみればゲームで一フレームにオブジェクトの数が数百万表示されたり座標が変わったりするゲームって過去なかった気がする...？</p>
-<p>と思い立ったのが始まりです。</p>
-<h2 id="その他-sns">その他 SNS</h2>
+<h2 id="大量の物体をゲームに使うために">大量の物体をゲームに使うために</h2>
+<p>インクリメンタルゲームで、画面を埋める大量のゴミを一つずつゲームの対象として扱いたいと考え、Unity で研究用モジュールを作りました。</p>
+<h2 id="計算結果をそのまま描画に渡す">計算結果をそのまま描画に渡す</h2>
+<p>コンピュートシェーダー上で XPBD による物理演算を行い、計算した位置・姿勢を独自の描画処理に直接渡しました。この経路では Transform を CPU に読み戻す回数はゼロです。</p>
+<p>開発時の検証では30万個のゴミを扱えました。Unity Physics の剛体と比べると挙動の精密さには差があり、大量の物体が一緒に動く遊びを優先した実装です。</p>
+<h2 id="関連リンク・開発記録">関連リンク・開発記録</h2>
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">GPGPUでXPBDを実装してそのまま独自描画する形にしたら30万個のゴミに対応できた！<br>さすがにUnity Physicsよりかは物理挙動のクオリティに差があるけど、全然許容！<br><br>画面はまた今度！ <a href="https://t.co/bCiynWAnaC">https://t.co/bCiynWAnaC</a></p>&mdash; PanKUN.Dev (@pankun2000_) <a href="https://x.com/pankun2000_/status/2093394096668987783?ref_src=twsrc%5Etfw">August 28, 2026</a></blockquote>
 
           </section>
         </article>
+        <p><a href="../portfolio.html">作品一覧へ戻る</a></p>
       </main>
     </div>
 

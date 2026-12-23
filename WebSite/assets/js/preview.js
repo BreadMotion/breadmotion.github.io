@@ -19,6 +19,7 @@
  */
 (function () {
   "use strict";
+  const isEnglish = document.documentElement.lang === "en";
 
   /* =========================
    * 設定
@@ -579,10 +580,15 @@
           });
         } catch (_) {}
       } catch (e) {
-        modalContent.innerHTML =
-          '<div style="padding:2rem;text-align:center;color:var(--color-text-muted);">このページはプレビューできません。<br><a href="' +
-          resolvedUrl +
-          '" target="_blank" rel="noopener noreferrer">新しいタブで開く</a></div>';
+        const openLink = document.createElement("a");
+        openLink.href = resolvedUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = isEnglish ? "Open in a new tab" : "新しいタブで開く";
+        modalContent.replaceChildren(
+          isEnglish ? "Preview unavailable. " : "このページはプレビューできません。 ",
+          openLink,
+        );
       }
     };
 
@@ -655,8 +661,7 @@
     } catch (err) {
       console.error("preview: load failed", err);
       ensureModal();
-      modalContent.innerHTML =
-        '<div style="padding:2rem;text-align:center;color:var(--color-text-muted);">コンテンツの読み込みに失敗しました。</div>';
+      modalContent.textContent = isEnglish ? "Could not load the preview." : "コンテンツの読み込みに失敗しました。";
       showModal();
     }
   }
@@ -740,7 +745,7 @@
     hoverHint = document.createElement("div");
     hoverHint.className = "preview-hint";
     hoverHint.setAttribute("aria-hidden", "true");
-    hoverHint.textContent = "長押しでプレビュー";
+    hoverHint.textContent = isEnglish ? "Press and hold to preview" : "長押しでプレビュー";
     try {
       Object.assign(hoverHint.style, {
         position: "fixed",

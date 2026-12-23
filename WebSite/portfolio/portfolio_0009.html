@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <title>動的メッシュテクスチャペイントモジュール | PanKUN Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="HDRPで動作するメッシュのベースマップに指定した色でランタイムで動的にテクスチャ編集ができる機能" />
+    <meta name="description" content="Unity HDRP で、プレイ中にメッシュ表面の色を塗り替えるモジュール。既存のプレイヤー入力から複数のメッシュに描画できます。" />
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0009.html" />
+    <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0009.html" />
+    <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0009.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0009.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -14,7 +17,7 @@
 
 
     <meta property="og:title" content="動的メッシュテクスチャペイントモジュール | PanKUN Portfolio" />
-    <meta property="og:description" content="HDRPで動作するメッシュのベースマップに指定した色でランタイムで動的にテクスチャ編集ができる機能" />
+    <meta property="og:description" content="Unity HDRP で、プレイ中にメッシュ表面の色を塗り替えるモジュール。既存のプレイヤー入力から複数のメッシュに描画できます。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://breadmotion.github.io/WebSite/portfolio/portfolio_0009.html" />
     <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
@@ -25,14 +28,15 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="動的メッシュテクスチャペイントモジュール" />
-    <meta name="twitter:description" content="HDRPで動作するメッシュのベースマップに指定した色でランタイムで動的にテクスチャ編集ができる機能" />
+    <meta name="twitter:description" content="Unity HDRP で、プレイ中にメッシュ表面の色を塗り替えるモジュール。既存のプレイヤー入力から複数のメッシュに描画できます。" />
     <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
 
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "動的メッシュテクスチャペイントモジュール",
-  "description": "HDRPで動作するメッシュのベースマップに指定した色でランタイムで動的にテクスチャ編集ができる機能",
+  "description": "Unity HDRP で、プレイ中にメッシュ表面の色を塗り替えるモジュール。既存のプレイヤー入力から複数のメッシュに描画できます。",
+  "inLanguage": "ja",
   "image": [
     "https://breadmotion.github.io/WebSite/assets/img/ogp.png"
   ],
@@ -59,23 +63,24 @@
       <main id="main-content" class="main-container">
         <article class="work-detail reveal-on-scroll">
           <header class="work-detail__header">
-            <p class="work-detail__meta">Other / Role: Client Engineer</p>
+            <p class="work-detail__meta">Other / 担当: 描画モジュール・入力の接続</p>
             <h1 class="work-detail__title">動的メッシュテクスチャペイントモジュール</h1>
-            <p class="work-detail__description">HDRPで動作するメッシュのベースマップに指定した色でランタイムで動的にテクスチャ編集ができる機能</p>
-            <p class="work-detail__meta">Tech: Unity / C# / Discord</p>
+            <p class="work-detail__description">Unity HDRP で、プレイ中にメッシュ表面の色を塗り替えるモジュール。既存のプレイヤー入力から複数のメッシュに描画できます。</p>
+            <p class="work-detail__meta">使用技術: Unity / C# / Discord</p>
             <p class="work-detail__tags"><a class="tag" href="../portfolio.html?tag=develop">develop</a> <a class="tag" href="../portfolio.html?tag=tool">tool</a></p>
           </header>
 
           <section class="work-detail__body markdown-body">
-<h2 id="開発元--pankundev">開発元 : PanKUN.dev</h2>
-<p>リリースの予定などはありません。<br>様々なゲーム作品でランタイム中にテクスチャを書き換える作品があったため、技術研究の一貫で作成しました。 </p>
-<h2 id="概要">概要</h2>
-<p>Unityの HDRPサンプル内で疎結合に実装したモジュールです。<br>プレイヤースクリプトもサンプルの物を利用しており、作成したモジュールの入力をさせるように改修だけしています。<br>色の指定機能やスポイド機能がインスペクターから可能にしているので、UIを実装すればランタイム中に色の変更が可能です。  </p>
-<h2 id="その他-sns">その他 SNS</h2>
+<h2 id="プレイ中にメッシュの色を塗り替える">プレイ中にメッシュの色を塗り替える</h2>
+<p>Unity の HDRP サンプルを使い、メッシュのベースマップに色を書き込む処理を独立したモジュールとして実装しました。サンプルのプレイヤーはそのまま利用し、ペイント操作をモジュールへ渡す部分を追加しました。</p>
+<h2 id="色の指定と動作確認">色の指定と動作確認</h2>
+<p>インスペクターから色を選んだり、スポイトで色を拾ったりできます。異なるメッシュにも同じ操作で描画できることを確認しました。ゲーム内でプレイヤーが色を選ぶための UI は今後の拡張項目です。</p>
+<h2 id="関連リンク・開発記録">関連リンク・開発記録</h2>
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">別メッシュ <a href="https://t.co/tqgt2vnUfu">https://t.co/tqgt2vnUfu</a> <a href="https://t.co/KiYr8kS6x8">pic.twitter.com/KiYr8kS6x8</a></p>&mdash; PanKUN.Dev (@pankun2000_) <a href="https://x.com/pankun2000_/status/2071579498185912505?ref_src=twsrc%5Etfw">June 29, 2026</a></blockquote>
 
           </section>
         </article>
+        <p><a href="../portfolio.html">作品一覧へ戻る</a></p>
       </main>
     </div>
 

@@ -1,10 +1,10 @@
 ---
 title: 霊迷の湯
-role: Full Stack Engineer
+role: ゲーム開発全般・制作ツール
 date: "2024-03-08"
 tech: Unity / C#
 platform: PC/Steam
-description: ８番ライクホラー
+description: 温泉旅館を巡り、客室の霊現象を見つけるSteam向けホラーゲーム。チーム唯一のエンジニアとして、異変の判定から発売後の更新まで担当しました。
 category: Game
 tags: game, steam, pc
 storepage: https://store.steampowered.com/app/2806350/_/
@@ -13,35 +13,25 @@ X: https://x.com/shi_ro_Gorilla/
 thumbnail: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2806350/header_japanese.jpg?t=1710480483
 ---
 
-## 開発元 : Studio ShiroGorilla
+## 客室の異変を見極める
 
-リリース日 : 2024/3/8
+プレイヤーは旅館「黎明の湯」の新人アルバイト。毎朝、各部屋を見回り、いつもと違うところがあれば霊現象の起きた部屋として仕分けます。Studio ShiroGorilla が2024年3月8日に Steam で発売しました。
 
-プラットフォーム : steam
+## チームでの担当
 
-ジャンル: 8 番ライクホラー
+企画1名、デザイナー4名と組み、エンジニア1名で開発しました。客室ごとの異変の発生、プレイヤーによる判定、その結果を受けた進行を Unity と C# でつなぎ、企画やデザインの変更をゲーム内で確認するための制作ツールも整えました。
 
-## ゲーム概要
+旅館の見え方は Unity 2022 LTS の HDRP で調整しました。廊下ではボリューメトリックフォグで照明の届く範囲を表現し、旅館内の反射表現にはスクリーンスペース反射を使いました。Steamworks の実績もゲーム内の達成条件と連動させました。
 
-ストアページ引用
-> あなたは人気旅館「黎明の湯」の新人アルバイト。 
-> 毎朝、各客室を見回って「霊現象」が発生していないかを確認しよう。   
-> 1つも見逃さずに無事にバイトを乗り切ろう  
+## 発売後の反響と運営
 
-８番出口の３D空間の間違い探しゲーム(８番ライク)のゲームです  
-やることは、霊現象が発生している部屋を仕分けをするゲームです  
-ホラーウォーキングシュミレーターです  
-多数の配信者に配信していただけまして、売上もそこそこの実績あり
+複数の配信者が実況で取り上げてくれました。発売後は Discord に届いた報告をもとに不具合を確認し、進行不能になる問題の修正パッチを配信しました。その後も追加コンテンツを更新し、Steam のストアページや SNS でプレイヤーに更新内容を案内しました。
 
----
-
-### URL
+## 関連リンク・開発記録
 
 [!CARD](https://store.steampowered.com/app/2806350/_/ "Steam Store page")
 
-[!CARD](https://game-creators.camp/games/37683783/Reimei_no_Yu "作品 page")
-
-### その他 SNS
+[!CARD](https://game-creators.camp/games/37683783/Reimei_no_Yu "ゲームクリエイターズCAMP の作品紹介")
 
 [!CARD](https://x.com/shi_ro_Gorilla/ "Xアカウントページ")
 

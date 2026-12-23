@@ -87,8 +87,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const isEn = document.documentElement.lang === "en";
     const isWork = location.pathname.includes("/portfolio/");
     if (isWork) {
-      langSwitch.href = "/WebSite/en/portfolio.html";
-      langSwitch.setAttribute("aria-label", "作品一覧を英語で表示");
+      const detailBase = isEn ? "/WebSite/portfolio/" : "/WebSite/en/portfolio/";
+      langSwitch.href = detailBase + currentPath + location.search + location.hash;
+      langSwitch.setAttribute("aria-label", isEn ? "Read this project in Japanese" : "この作品を英語で読む");
       return;
     }
     const target = isEn ? "../" + currentPath : "en/" + currentPath;
@@ -537,7 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // 初期化
       setupLanguageSwitch(currentPath);
-      setupActiveNav(currentPath);
+      setupActiveNav(location.pathname.includes("/portfolio/") ? "portfolio.html" : currentPath);
       setupNavToggle();
       setupSectionAds();
       window.addEventListener("load", setupSectionAds);

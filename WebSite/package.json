@@ -30,6 +30,7 @@
   "devDependencies": {
     "csso": "^5.0.0",
     "esbuild": "^0.28.2",
+    "node": "24.24.0",
     "postcss": "^8.4.49"
   },
   "engines": {

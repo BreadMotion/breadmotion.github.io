@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <title>ホラーゲーム ステージ | PanKUN Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="ナビメッシュ Decal VFX" />
+    <meta name="description" content="一人称ホラー向けのステージ制作に協力。自動生成したレイアウトに合わせて NavMesh を構築するツールを実装しました。" />
     <link rel="canonical" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0007.html" />
+    <link rel="alternate" hreflang="ja" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0007.html" />
+    <link rel="alternate" hreflang="en" href="https://breadmotion.github.io/WebSite/en/portfolio/portfolio_0007.html" />
+    <link rel="alternate" hreflang="x-default" href="https://breadmotion.github.io/WebSite/portfolio/portfolio_0007.html" />
 
     <!-- Performance hints -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -14,7 +17,7 @@
 
 
     <meta property="og:title" content="ホラーゲーム ステージ | PanKUN Portfolio" />
-    <meta property="og:description" content="ナビメッシュ Decal VFX" />
+    <meta property="og:description" content="一人称ホラー向けのステージ制作に協力。自動生成したレイアウトに合わせて NavMesh を構築するツールを実装しました。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://breadmotion.github.io/WebSite/portfolio/portfolio_0007.html" />
     <meta property="og:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
@@ -25,14 +28,15 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ホラーゲーム ステージ" />
-    <meta name="twitter:description" content="ナビメッシュ Decal VFX" />
+    <meta name="twitter:description" content="一人称ホラー向けのステージ制作に協力。自動生成したレイアウトに合わせて NavMesh を構築するツールを実装しました。" />
     <meta name="twitter:image" content="https://breadmotion.github.io/WebSite/assets/img/ogp.png" />
 
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "ホラーゲーム ステージ",
-  "description": "ナビメッシュ Decal VFX",
+  "description": "一人称ホラー向けのステージ制作に協力。自動生成したレイアウトに合わせて NavMesh を構築するツールを実装しました。",
+  "inLanguage": "ja",
   "image": [
     "https://breadmotion.github.io/WebSite/assets/img/ogp.png"
   ],
@@ -59,30 +63,24 @@
       <main id="main-content" class="main-container">
         <article class="work-detail reveal-on-scroll">
           <header class="work-detail__header">
-            <p class="work-detail__meta">Other / Role: Client Engineer</p>
+            <p class="work-detail__meta">Other / 担当: ステージ生成・開発ツール</p>
             <h1 class="work-detail__title">ホラーゲーム ステージ</h1>
-            <p class="work-detail__description">ナビメッシュ Decal VFX</p>
-            <p class="work-detail__meta">Tech: Unity / C# / ShaderLab</p>
+            <p class="work-detail__description">一人称ホラー向けのステージ制作に協力。自動生成したレイアウトに合わせて NavMesh を構築するツールを実装しました。</p>
+            <p class="work-detail__meta">使用技術: Unity / C# / ShaderLab</p>
             <p class="work-detail__tags"><a class="tag" href="../portfolio.html?tag=develop">develop</a> <a class="tag" href="../portfolio.html?tag=tool">tool</a> <a class="tag" href="../portfolio.html?tag=stage">stage</a></p>
           </header>
 
           <section class="work-detail__body markdown-body">
-<h2 id="開発元--pankundev">開発元 : PanKUN.dev</h2>
-<p>リリースの予定などはありません。<br>他プロジェクトに一時的に協力して作成しました。  </p>
-<h2 id="概要">概要</h2>
-<p>ナビメッシュを利用する１人称３Dホラーゲームの3Dステージ構築を手伝いました。<br>使用するプロジェクトの要件にステージ自動生成があったため、主に下記の実装を行いました。  </p>
-<ul>
-<li>ステージ自動生成のアルゴリズムの作成</li>
-<li>ナビメッシュビルド拡張ツール</li>
-<li>Decal</li>
-<li>VFX</li>
-<li>オブジェクトの配置</li>
-</ul>
-<h2 id="その他-sns">その他 SNS</h2>
+<h2 id="自動生成したステージを歩けるようにする">自動生成したステージを歩けるようにする</h2>
+<p>一人称3Dホラーゲームの制作に一時参加し、Unity 上のステージ自動生成を担当しました。配置が変わるたびに、見た目の通路とキャラクターが実際に通れる領域を一致させる必要がありました。</p>
+<h2 id="実装した部分">実装した部分</h2>
+<p>レイアウトを組み立てるアルゴリズムを作り、生成した形状に合わせて NavMesh をビルドする拡張ツールを実装しました。ゲーム内の小物の配置、デカール、VFX も担当し、生成された空間の見え方を整えました。単体でのリリース予定はありません。</p>
+<h2 id="関連リンク・開発記録">関連リンク・開発記録</h2>
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">WIP<a href="https://x.com/hashtag/indiegame?src=hash&amp;ref_src=twsrc%5Etfw">#indiegame</a> <a href="https://x.com/hashtag/IndieGameDev?src=hash&amp;ref_src=twsrc%5Etfw">#IndieGameDev</a> <a href="https://x.com/hashtag/%E9%9C%8A%E8%BF%B7%E3%81%AE%E6%B9%AF?src=hash&amp;ref_src=twsrc%5Etfw">#霊迷の湯</a> <br>▼霊迷の湯リリースしてます!<a href="https://t.co/wH65vOszhg">https://t.co/wH65vOszhg</a> <a href="https://t.co/NHPI0ENDJ9">pic.twitter.com/NHPI0ENDJ9</a></p>&mdash; PanKUN.Dev (@pankun2000_) <a href="https://x.com/pankun2000_/status/1766706744083066947?ref_src=twsrc%5Etfw">March 10, 2024</a></blockquote>
 
           </section>
         </article>
+        <p><a href="../portfolio.html">作品一覧へ戻る</a></p>
       </main>
     </div>
 

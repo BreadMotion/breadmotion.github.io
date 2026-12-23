@@ -6,6 +6,7 @@
  * --------------------------------------------------
  */
 document.addEventListener("DOMContentLoaded", () => {
+  const isEnglish = document.documentElement.lang === "en";
   const listEl = document.getElementById("portfolioList");
   const emptyEl = document.getElementById(
     "portfolioEmptyMessage",
@@ -50,7 +51,9 @@ document.addEventListener("DOMContentLoaded", () => {
     modalCloseBtn = document.createElement("button");
     modalCloseBtn.className = "modal-close";
     modalCloseBtn.innerHTML = "&times;";
-    modalCloseBtn.ariaLabel = "Close";
+    modalCloseBtn.ariaLabel = isEnglish ? "Close project" : "作品を閉じる";
+    modalContainer.setAttribute("role", "dialog");
+    modalContainer.setAttribute("aria-label", isEnglish ? "Project details" : "作品詳細");
 
     // コンテンツ領域
     modalContent = document.createElement("div");
@@ -100,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ローディング表示
     modalContent.innerHTML =
-      '<div style="padding:4rem;text-align:center;color:var(--color-text-muted);">Loading...</div>';
+      `<p role="status">${isEnglish ? "Loading project…" : "作品を読み込んでいます…"}</p>`;
 
     // 表示
     // Save previous overflow and disable background scrolling (html + body)
@@ -177,7 +180,11 @@ document.addEventListener("DOMContentLoaded", () => {
         fixPaths(detail, resolvedUrl);
         hookLinks(detail);
         modalContent.innerHTML = "";
-        modalContent.appendChild(detail);
+        const pageLink = document.createElement("a");
+        pageLink.href = resolvedUrl;
+        pageLink.dataset.noPreview = "";
+        pageLink.textContent = isEnglish ? "Open full project page" : "作品の個別ページを開く";
+        modalContent.append(detail, pageLink);
         window.ensureTwttrLoad?.(detail);
       } else {
         // work-detail が見つからない場合はログを残してエラー扱いにする
@@ -191,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // 詳細ログを残してユーザー向けのメッセージはそのまま表示
       console.error("Modal load error:", err);
       modalContent.innerHTML =
-        '<div style="padding:4rem;text-align:center;color:var(--color-text-muted);">コンテンツの読み込みに失敗しました。</div>';
+        `<p role="status">${isEnglish ? "Could not load this project." : "作品を読み込めませんでした。"}</p>`;
     }
   }
 
@@ -284,14 +291,13 @@ document.addEventListener("DOMContentLoaded", () => {
    *   （preview や外部スクリプトからタグクリック時の挙動をカスタムできるようにするため）
    */
   function hookLinks(element) {
-    const links = element.querySelectorAll("a");
+    const links = element.querySelectorAll("a.tag");
     links.forEach((a) => {
       const href = a.getAttribute("href");
       // タグリンクの場合 (portfolio.html?tag=xxx)
       if (
         href &&
-        (new URL(href, location.href).pathname === "/WebSite/portfolio.html" ||
-          href.startsWith("?"))
+        new URL(href, location.href).searchParams.has("tag")
       ) {
         a.addEventListener("click", (e) => {
           e.preventDefault();
@@ -366,18 +372,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function loadWorks() {
     try {
-      const lang = document.documentElement.lang;
-      const isEn = lang === "en";
-      const relativePrefix = isEn ? "../" : "";
+      const relativePrefix = isEnglish ? "../" : "";
 
       const res = await fetch(
-        `${relativePrefix}assets/data/portfolioList.json`,
+        `${relativePrefix}assets/data/portfolioList${isEnglish ? "_en" : ""}.json`,
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rawWorks = await res.json();
 
       allWorks = rawWorks.map((work) => {
-        if (isEn) {
+        if (isEnglish) {
           return {
             ...work,
             thumbnail:
@@ -399,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Failed to load portfolio list:", err);
       if (emptyEl) {
         emptyEl.textContent =
-          "作品一覧の読み込みに失敗しました。";
+          isEnglish ? "Could not load the projects." : "作品一覧の読み込みに失敗しました。";
         emptyEl.style.display = "block";
       }
     }
@@ -504,7 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (work.role) {
         const role = document.createElement("p");
         role.className = "card__meta card__meta--role";
-        role.textContent = `Role: ${work.role}`;
+        role.textContent = `${isEnglish ? "Role" : "担当"}: ${work.role}`;
         body.appendChild(role);
       }
 

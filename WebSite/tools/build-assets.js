@@ -89,7 +89,7 @@ function updateHtmlReferences() {
   const { JSDOM } = require("jsdom");
   const pkg = require("../package.json");
   const base = (process.env.BASE_URL || pkg.config?.baseUrl || "https://breadmotion.github.io/WebSite").replace(/\/+$/, "") + "/";
-  const files = fs.globSync(["*.html", "en/*.html", "blog/**/*.html", "portfolio/*.html"], {
+  const files = fs.globSync(["*.html", "en/*.html", "blog/**/*.html", "portfolio/*.html", "en/portfolio/*.html"], {
     cwd: ROOT,
     exclude: ["**/products.html", "**/*.amp.html"],
   });

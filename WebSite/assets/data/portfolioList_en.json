@@ -1,0 +1,180 @@
+[
+  {
+    "id": "portfolio_0001",
+    "title": "Reimei no Yu",
+    "date": "2024-03-08",
+    "category": "Game",
+    "role": "Game engineering and development tools",
+    "description": "A horror game about spotting paranormal activity at a hot spring inn. I was the team's sole engineer, from the room inspection loop to post-launch updates.",
+    "tech": "Unity / C#",
+    "platform": "PC/Steam",
+    "tags": [
+      "game",
+      "steam",
+      "pc"
+    ],
+    "thumbnail": "assets/img/thumbnails/portfolio_0001.jpg",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0001.html"
+  },
+  {
+    "id": "portfolio_0010",
+    "title": "GPU Physics with XPBD and Custom Rendering",
+    "date": "",
+    "category": "Plugin",
+    "role": "GPU physics and rendering",
+    "description": "A Unity module that feeds GPU-simulated transforms directly into a custom renderer. A development test ran with 300,000 objects.",
+    "tech": "Unity / C# / ShaderLab / HLSL",
+    "platform": "Unity",
+    "tags": [
+      "develop",
+      "game",
+      "module"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0010.html"
+  },
+  {
+    "id": "portfolio_0009",
+    "title": "Runtime Mesh Texture Painting",
+    "date": "",
+    "category": "Other",
+    "role": "Rendering module and input integration",
+    "description": "A Unity HDRP module that paints onto a mesh's base map during play. I connected it to the sample character and tested it on different meshes.",
+    "tech": "Unity / C# / Discord",
+    "platform": "",
+    "tags": [
+      "develop",
+      "tool"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0009.html"
+  },
+  {
+    "id": "portfolio_0008",
+    "title": "Runtime Mesh Slicing",
+    "date": "",
+    "category": "Other",
+    "role": "Mesh processing and physics",
+    "description": "A Unity prototype that turns a mouse drag into a 3D cut and lets the resulting pieces move as independent rigid bodies.",
+    "tech": "Unity / C#",
+    "platform": "",
+    "tags": [
+      "develop",
+      "tool"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0008.html"
+  },
+  {
+    "id": "portfolio_0007",
+    "title": "Procedural Stage for a Horror Game",
+    "date": "",
+    "category": "Other",
+    "role": "Level generation and tools",
+    "description": "A procedurally generated level for a first-person horror game. I built the layout generator and extended Unity's NavMesh build workflow.",
+    "tech": "Unity / C# / ShaderLab",
+    "platform": "",
+    "tags": [
+      "develop",
+      "tool",
+      "stage"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0007.html"
+  },
+  {
+    "id": "portfolio_0006",
+    "title": "Dynasty of Jaws",
+    "date": "",
+    "category": "Game",
+    "role": "Client engineer",
+    "description": "A survival game about growing from a juvenile marine animal. I implemented swimming controls and procedural movement in Unreal Engine 5 and C++.",
+    "tech": "UE5 / C++ / Discord",
+    "platform": "PC",
+    "tags": [
+      "game",
+      "steam",
+      "discord"
+    ],
+    "thumbnail": "assets/img/thumbnails/portfolio_0006.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0006.html"
+  },
+  {
+    "id": "portfolio_0005",
+    "title": "Scrap-Breaking Incremental Game",
+    "date": "",
+    "category": "Game",
+    "role": "Gameplay and rendering engineer",
+    "description": "A PC game in development about breaking scrap, collecting materials, and buying upgrades. I build the progression loop and prototype GPU rendering for large piles of debris.",
+    "tech": "Unity / C# / Discord",
+    "platform": "PC",
+    "tags": [
+      "game",
+      "steam",
+      "discord"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0005.html"
+  },
+  {
+    "id": "portfolio_0004",
+    "title": "Three-Team Mobile MOBA",
+    "date": "",
+    "category": "Game",
+    "role": "Client engineer",
+    "description": "A released mobile action game in which three teams of three compete online. I worked on the Unity client for iOS and Android.",
+    "tech": "Unity / C# / Slack",
+    "platform": "Android / iOS",
+    "tags": [
+      "game",
+      "ios",
+      "android",
+      "slack"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0004.html"
+  },
+  {
+    "id": "portfolio_0003",
+    "title": "Develop Utility",
+    "date": "",
+    "category": "Tool",
+    "role": "Bot development and maintenance",
+    "description": "An internal Discord bot that lets a game team add commands and events in its channels and consult GitHub activity and project logs.",
+    "tech": "JavaScript / discord.js",
+    "platform": "Discord",
+    "tags": [
+      "discord",
+      "bot"
+    ],
+    "thumbnail": "assets/img/ogp.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0003.html"
+  },
+  {
+    "id": "portfolio_0002",
+    "title": "Kuma’s Comeback Baseball",
+    "date": "",
+    "category": "Game",
+    "role": "Lead programmer",
+    "description": "A casual baseball game for iOS and Android. As lead programmer, I connected touch input to play on the field and tuned the game on mobile devices.",
+    "tech": "Unity / C#",
+    "platform": "Android / iOS",
+    "tags": [
+      "game",
+      "ios",
+      "android"
+    ],
+    "thumbnail": "assets/img/thumbnails/portfolio_0002.png",
+    "links": [],
+    "contentPath": "en/portfolio/portfolio_0002.html"
+  }
+]
